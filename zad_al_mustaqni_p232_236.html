@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>zad_al_mustaqni_p232_236</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-alt: #f0ece3;
+      --border: #dfd8ca;
+      --text: #1f2421;
+      --text-muted: #5b635e;
+      --primary: #17594a;
+      --primary-light: #e5f0ed;
+      --primary-hover: #114438;
+      --accent: #b07d2b;
+      --accent-light: #fbf4e6;
+      --success: #1b6e42;
+      --success-bg: #e8f6ee;
+      --danger: #b42318;
+      --danger-bg: #fdeceb;
+      --option-bg: #fcfbf8;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(31, 36, 33, 0.06);
+    }
+
+    body.dark {
+      --bg: #121614;
+      --surface: #1b221f;
+      --surface-alt: #242d29;
+      --border: #313d37;
+      --text: #eef2ef;
+      --text-muted: #a6b2ab;
+      --primary: #34a88f;
+      --primary-light: #18362f;
+      --primary-hover: #2b917b;
+      --accent: #e0a94c;
+      --accent-light: #2d2516;
+      --success: #38b873;
+      --success-bg: #143222;
+      --danger: #f0655a;
+      --danger-bg: #361816;
+      --option-bg: #202824;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Amiri", "Noto Naskh Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      padding: 16px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #17594a 0%, #0f3d33 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-main {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #f3e6cc;
+      font-size: 0.82rem;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .hero p {
+      font-size: 0.93rem;
+      color: #d8e8e3;
+    }
+
+    .theme-btn {
+      font-family: inherit;
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .theme-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .controls-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-alt);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-accent {
+      background: var(--accent-light);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-accent.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #25856f);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .summary-card.visible {
+      display: block;
+    }
+
+    .summary-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .score-big {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .level-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+    }
+
+    .stat-box strong {
+      display: block;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tag {
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .tag-basic { background: #e6f4ea; color: #137333; }
+    .tag-intermediate { background: #fef3dc; color: #8a5a00; }
+    .tag-advanced { background: #f3e8fd; color: #6b21a8; }
+    .tag-type { background: var(--primary-light); color: var(--primary); }
+    .tag-page { background: var(--surface-alt); color: var(--text-muted); }
+
+    body.dark .tag-basic { background: #163322; color: #7ce2a5; }
+    body.dark .tag-intermediate { background: #362811; color: #f5c975; }
+    body.dark .tag-advanced { background: #2c1942; color: #d5a8ff; }
+
+    .q-number {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .confidence-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .conf-btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .conf-btn.active-sure {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .conf-btn.active-unsure {
+      background: var(--accent-light);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-btn {
+      font-family: inherit;
+      font-size: 0.97rem;
+      text-align: right;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--option-bg);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.55;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .match-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 10px;
+      align-items: center;
+      background: var(--option-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .match-row.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+    }
+
+    .match-row.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    .match-prompt {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .match-select {
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      width: 100%;
+    }
+
+    .match-submit {
+      margin-top: 10px;
+    }
+
+    .feedback-stack {
+      margin-top: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .feedback-stack.visible {
+      display: flex;
+    }
+
+    .feedback-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      line-height: 1.65;
+    }
+
+    .feedback-correct {
+      background: var(--success-bg);
+      border-right: 4px solid var(--success);
+      color: var(--success);
+    }
+
+    .feedback-benefit {
+      background: var(--accent-light);
+      border-right: 4px solid var(--accent);
+      color: var(--text);
+    }
+
+    .feedback-wrong {
+      background: var(--danger-bg);
+      border-right: 4px solid var(--danger);
+      color: var(--danger);
+    }
+
+    .feedback-answer {
+      background: var(--primary-light);
+      border-right: 4px solid var(--primary);
+      color: var(--text);
+    }
+
+    .source-toggle {
+      align-self: flex-start;
+      font-size: 0.84rem;
+      padding: 5px 11px;
+    }
+
+    .source-quote {
+      display: none;
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .source-quote.open {
+      display: block;
+    }
+
+    .focus-nav {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .focus-nav.visible {
+      display: flex;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1f2421;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 22px;
+      padding-bottom: 16px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 10px; }
+      .hero { padding: 18px 16px; }
+      .hero h1 { font-size: 1.22rem; }
+      .q-card { padding: 14px; }
+      .match-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-main">
+        <div class="hero-badge">الفقه الحنبلي • كتاب العتق وكتاب النكاح</div>
+        <h1>اختبار مراجعة: زاد المستقنع في اختصار المقنع</h1>
+        <p>20 سؤالاً متدرجاً (اختيار من متعدد، صح/خطأ، ومطابقة) بنظام وضع التركيز، مع النص الأصلي وفوائد إضافية وبيان موضع الخطأ (ص 232–236)</p>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn">الوضع الليلي</button>
+    </header>
+
+    <section class="controls-card" aria-label="أدوات التحكم">
+      <div class="controls-row">
+        <div class="tab-group" id="levelTabs">
+          <button type="button" class="btn active" data-level="all">الكل (20)</button>
+          <button type="button" class="btn" data-level="basic">الأساسيات (7)</button>
+          <button type="button" class="btn" data-level="intermediate">الفهم والقيود (7)</button>
+          <button type="button" class="btn" data-level="advanced">الدقائق والشروط (6)</button>
+        </div>
+
+        <div class="tab-group">
+          <button type="button" class="btn btn-accent active" id="modeQuizBtn">وضع الاختبار</button>
+          <button type="button" class="btn btn-accent" id="modeReviewBtn">وضع المراجعة</button>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="tab-group">
+          <button type="button" class="btn active" id="layoutToggleBtn">عرض جميع الأسئلة</button>
+          <button type="button" class="btn" id="shuffleBtn">خلط الأسئلة والخيارات</button>
+          <button type="button" class="btn" id="resetBtn">إعادة الاختبار</button>
+          <button type="button" class="btn" id="mistakesOnlyBtn" style="display:none;">مراجعة الأخطاء فقط</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progressText">أجبت عن 0 من 20 سؤالاً</span>
+          <span id="scoreText">النتيجة: 0 / 0</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="summary-card" id="summaryCard" aria-live="polite">
+      <div class="summary-top">
+        <div>
+          <h2 style="font-size:1.2rem; margin-bottom:2px;">ملخص نتيجتك</h2>
+          <p id="summaryMessage" style="color:var(--text-muted); font-size:0.93rem;"></p>
+        </div>
+        <div class="score-big" id="summaryScore">0 / 20</div>
+      </div>
+      <div class="level-stats" id="levelStats"></div>
+      <div class="tab-group">
+        <button type="button" class="btn btn-primary" id="copyScoreBtn">نسخ بطاقة النتيجة للمشاركة</button>
+        <button type="button" class="btn" id="copyMistakesBtn" style="display:none;">نسخ ملخص الأخطاء للمراجعة</button>
+        <button type="button" class="btn" id="summaryMistakesBtn" style="display:none;">عرض الأخطاء فقط</button>
+        <button type="button" class="btn" id="summaryResetBtn">إعادة المحاولة</button>
+      </div>
+    </section>
+
+    <main class="questions-list" id="questionsContainer"></main>
+
+    <nav class="focus-nav" id="focusNav" aria-label="التنقل بين الأسئلة">
+      <button type="button" class="btn" id="prevQBtn">السابق</button>
+      <span id="focusCounter" style="font-weight:700; font-size:0.92rem;">1 / 20</span>
+      <button type="button" class="btn btn-primary" id="nextQBtn">التالي</button>
+    </nav>
+
+    <footer>
+      مادّة الاختبار مستخرجة من متن «زاد المستقنع في اختصار المقنع» (ص 232–236). التقدم يُحفظ تلقائياً في متصفحك.
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        id: 1,
+        type: "mcq",
+        level: "basic",
+        levelLabel: "الأساسيات",
+        page: "ص 232",
+        question: "ما حكم العتق إجمالاً في كتاب «زاد المستقنع»، وما المقصود بـ «التدبير»؟",
+        options: [
+          "مباح فقط؛ والتدبير هو بيع العبد نفسه بمال مؤجل.",
+          "من أفضل القُرب؛ والتدبير هو تعليق العتق بموت السيد.",
+          "واجب على كل مالك؛ والتدبير هو عتق العبد في مرض الموت.",
+          "سنة مؤكدة؛ والتدبير هو إجارة العبد لنفسه."
+        ],
+        correct: 1,
+        explanation: "افتتح المصنف كتاب العتق بقوله: «وهو من أفضل القُرب... ويصح تعليق العتق بموت — وهو التدبير —».",
+        benefit: "سُمّي «تدبيراً» لأن السيد يدبّر به أمر دُبُر حياته (أي ما بعد موته) بالعتق، فيصير العبد مُدبَّراً يعتق بموته.",
+        wrongReasons: [
+          "العتق من أفضل القربات لا مجرد مباح، وبيع العبد نفسه بمال مؤجل هو «الكتابة» لا التدبير.",
+          "",
+          "الأصل في العتق أنه قربة مستحبة لا واجب على كل مالك، والتدبير هو تعليق العتق بالموت مطلقاً.",
+          "إجارة العبد لنفسه ليست هي التدبير؛ فالتدبير تعليق العتق بالموت."
+        ],
+        sourceQuote: "«وهو من أفضل القُرب. ويُستحب عتق مَن له كسب، وعكسه بعكسه. ويصح تعليق العتق بموت — وهو التدبير —» (ص 232)."
+      },
+      {
+        id: 2,
+        type: "mcq",
+        level: "basic",
+        levelLabel: "الأساسيات",
+        page: "ص 233",
+        question: "ما تعريف «الكتابة» عند المصنف، ومتى تُسنّ ومتى تُكره؟",
+        options: [
+          "عتق العبد مجاناً؛ وتُسنّ دائماً ولا تُكره أبداً.",
+          "بيع عبده نفسه بمال مؤجل في ذمته؛ وتُسنّ مع أمانة العبد وكسبه، وتُكره مع عدمه.",
+          "تعليق عتق العبد بموت سيده؛ وتُسنّ عند السفر.",
+          "مشاركة العبد في التجارة؛ وتُكره مع أمانته."
+        ],
+        correct: 1,
+        explanation: "الكتابة هي بيع عبده نفسه بمال مؤجل في ذمته، وتُسنّ إذا كان العبد أميناً ذا كسب ليؤدي المال ويستقل، وتُكره مع عدم الأمانة والكسب.",
+        benefit: "تُظهر هذه المسألة مراعاة الفقه للمآلات: فعتق المكاتَب بلا كسب وأمانة قد يدفعه للعجز أو الحرام لوفاء الأقساط.",
+        wrongReasons: [
+          "الكتابة معاوضة مالية بمال مؤجل وليست عتقاً مجانياً.",
+          "",
+          "تعليق العتق بالموت هو «التدبير» لا الكتابة.",
+          "مع أمانة العبد وكسبه تُسنّ الكتابة ولا تُكره."
+        ],
+        sourceQuote: "«وهي: بيع عبده نفسه، بمال مؤجل في ذمته. وتُسن مع أمانة العبد وكسبه. وتُكره مع عدمه» (ص 233)."
+      },
+      {
+        id: 3,
+        type: "mcq",
+        level: "basic",
+        levelLabel: "الأساسيات",
+        page: "ص 234",
+        question: "ما الشرط الأساسي في الحمل/الولد حتى تصير الأَمَة به «أمّ ولدٍ»؟",
+        options: [
+          "أن يُولد حياً فقط، ولا أثر للمولود ميتاً.",
+          "أن يتبيّن فيه خَلقُ الإنسان (حياً وُلد أو ميتاً)، لا مضغة أو جسم بلا تخطيط.",
+          "أن يبلغ سن التمييز في حياة سيده.",
+          "أن يكون ذكراً دون الأنثى."
+        ],
+        correct: 1,
+        explanation: "يشترط أن يتبيّن في المولود خلق الإنسان، سواء وُلد حياً أو ميتاً، ولا تصير أم ولد بمجرد مضغة أو جسم بلا تخطيط.",
+        benefit: "ضابط «تبيّن خلق الإنسان» يرجع فيه إلى أهل الخبرة (القوابل ونحوهم) في تمييز التخطيط الآدمي من غيره.",
+        wrongReasons: [
+          "نصّ المتن على أنه يستوي أن يولد «حياً أو ميتاً» ما دام قد تبيّن فيه خلق الإنسان.",
+          "",
+          "لا يُشترط بقاؤه حياً إلى التمييز ولا حتى ولادته حياً.",
+          "لفظ «ولده» يشمل الذكر والأنثى بلا تفريق."
+        ],
+        sourceQuote: "«خُلق ولده حراً — حياً وُلد، أو ميتاً — قد تبيّن فيه خلق الإنسان؛ لا مضغة، أو جسم بلا تخطيط: صارت أم ولد له» (ص 234)."
+      },
+      {
+        id: 4,
+        type: "mcq",
+        level: "basic",
+        levelLabel: "الأساسيات",
+        page: "ص 235",
+        question: "ما حكم النكاح في الأصل، وما فضله مع الشهوة، ومتى يصير واجباً؟",
+        options: [
+          "واجب على كل بالغ قادر مطلقاً.",
+          "سنة، وفعله مع الشهوة أفضل من نفل العبادة، ويجب على من خاف الزنا بتركه.",
+          "مباح فقط كسائر العقود، ولا يجب أبداً.",
+          "فرض كفاية على عموم الأمة."
+        ],
+        correct: 1,
+        explanation: "النكاح في الأصل سنة، وفعله مع الشهوة أفضل من نفل العبادة، ويجب عيناً على من خاف الوقوع في الزنا بتركه.",
+        benefit: "تفضيل النكاح مع الشهوة على نفل العبادة (كالاعتكاف أو قيام الليل تطوعاً) لما فيه من إعفاف النفس وتكثير النسل وتحقيق مقاصد الشرع.",
+        wrongReasons: [
+          "لا يجب مطلقاً على من لا يخشى العنت، بل هو سنة في الأصل.",
+          "",
+          "جعله المصنف سنةً لا مجرد مباح، بل فضّله مع الشهوة على نفل العبادة.",
+          "لم يقل إنه فرض كفاية، بل سنة في الأصل وواجب عينياً على من خاف الزنا بتركه."
+        ],
+        sourceQuote: "«وهو سنة، وفعله مع الشهوة أفضل من نفل العبادة. ويجب على من خاف الزنا بتركه» (ص 235)."
+      },
+      {
+        id: 5,
+        type: "mcq",
+        level: "basic",
+        levelLabel: "الأساسيات",
+        page: "ص 236",
+        question: "ما هي أركان النكاح الثلاثة التي عدّدها المصنف في «فصل» من كتاب النكاح؟",
+        options: [
+          "الولي، والشاهدان، والمهر.",
+          "الزوجان الخاليان من الموانع، والإيجاب، والقبول.",
+          "الخطبة، والصداق، والوليمة.",
+          "الإيجاب، والقبول، وحضور الحاكم."
+        ],
+        correct: 1,
+        explanation: "قال المصنف: «وأركانه: الزوجان الخاليان من الموانع، والإيجاب، والقبول».",
+        benefit: "عند الحنابلة: الولي والشاهدان والرضا والكفاءة من «الشروط»، أما «الأركان» فهي هذه الثلاثة فقط.",
+        wrongReasons: [
+          "الولي والشاهدان من شروط صحة النكاح عند الحنابلة لا من أركانه، والمهر ليس ركناً.",
+          "",
+          "الخطبة والوليمة ليستا من أركان عقد النكاح.",
+          "حضور الحاكم ليس ركناً في عقد النكاح."
+        ],
+        sourceQuote: "«وأركانه: الزوجان الخاليان من الموانع، والإيجاب، والقبول» (ص 236)."
+      },
+      {
+        id: 6,
+        type: "tf",
+        level: "basic",
+        levelLabel: "الأساسيات",
+        page: "ص 232",
+        question: "صح أم خطأ: عتق العبد الذي لا كسب له مستحب عند المصنف كعتق من له كسب.",
+        options: [
+          "صحيح؛ كل عتق مستحب مطلقاً ولو لعاجز عن الكسب.",
+          "خطأ؛ يُستحب عتق من له كسب، وعكسه بعكسه (لا يُستحب عتق من لا كسب له)."
+        ],
+        correct: 1,
+        explanation: "قال المصنف: «ويُستحب عتق مَن له كسب، وعكسه بعكسه»؛ أي من لا كسب له لا يُستحب عتقه (بل قيل يُكره) لئلا يضيع بالفقر والمسألة.",
+        benefit: "الإيجاز البليغ في متن الزاد («وعكسه بعكسه») أسلوب معتاد عند الحجاوي لتوفير الحفظ على طالب العلم.",
+        wrongReasons: [
+          "المصنف نصّ على أن عكس من له كسب حكمه بعكسه، فلا يستويان في الاستحباب.",
+          ""
+        ],
+        sourceQuote: "«ويُستحب عتق مَن له كسب، وعكسه بعكسه» (ص 232)."
+      },
+      {
+        id: 7,
+        type: "match",
+        level: "basic",
+        levelLabel: "الأساسيات",
+        page: "ص 232–234",
+        question: "اربط كل مصطلح في «كتاب العتق» بتعريفه أو مآله:",
+        pairs: [
+          { prompt: "التدبير", answer: "تعليق العتق بموت السيد" },
+          { prompt: "الكتابة", answer: "بيع عبده نفسه بمال مؤجل في ذمته" },
+          { prompt: "أمّ الولد", answer: "أمة أولدها حر وتعتق بموته من كل ماله" },
+          { prompt: "عجز المكاتَب عن الأداء", answer: "عاد قِنّاً مملوكاً كما كان" }
+        ],
+        explanation: "هذه هي الأبواب الثلاثة الأولى في الكتاب: التدبير (عتق معلق بالموت)، الكتابة (معاوضة مؤجلة، وإن عجز عاد قناً)، وأم الولد (تعتق بموته من كل ماله).",
+        benefit: "جمع هذه الصور الثلاث في ذهنك يمنحك خريطة كاملة لكتاب العتق وأحكام الرقيق في الفقه الحنبلي.",
+        sourceQuote: "«ويصح تعليق العتق بموت — وهو التدبير —» (ص 232)، «الكتابة وهي: بيع عبده نفسه، بمال مؤجل في ذمته... وإن عجز: عاد قناً» (ص 233)، «صارت أم ولد له، تعتق بموته من كل ماله» (ص 234)."
+      },
+      {
+        id: 8,
+        type: "mcq",
+        level: "intermediate",
+        levelLabel: "الفهم والقيود",
+        page: "ص 233",
+        question: "ما حكم بيع «المكاتَب»، ولمن يكون ولاؤه إذا أدّى المال للمشتري؟",
+        options: [
+          "لا يجوز بيع المكاتَب بحال، وولاؤه للسيد الأول.",
+          "يجوز بيعه، ومشتريه يقوم مقام مكاتِبه؛ فإن أدّى عتق وولاؤه للمشتري، وإن عجز عاد قِنّاً.",
+          "يجوز بيعه، لكن ينفسخ عقد الكتابة بمجرد البيع.",
+          "لا يجوز بيعه إلا إذا عجز عن الأداء فقط."
+        ],
+        correct: 1,
+        explanation: "يجوز بيع المكاتَب، ويقوم المشتري مقام سيده الأول في استيفاء الأقساط؛ فإن أدى المكاتب عتق وكان ولاؤه للمشتري، وإن عجز عاد قناً مملوكاً له.",
+        benefit: "تُظهر هذه المسألة بقاء ملكية السيد للمكاتَب ما لم يؤدّ ما عليه، لكن مع حفظ حق المكاتَب في الحرية متى ما أدى الأقساط.",
+        wrongReasons: [
+          "نصّ المصنف صراحةً على جواز بيع المكاتَب وقيام المشتري مقام مكاتِبه.",
+          "",
+          "لا ينفسخ عقد الكتابة بالبيع، بل يستمر والمشتري يحل محل المكاتِب.",
+          "البيع جائز قبل العجز، ويقوم المشتري مقام سيده في عقد الكتابة."
+        ],
+        sourceQuote: "«ويجوز بيع المكاتَب، ومشتريه يقوم مقام مكاتِبه؛ فإن أدى: عتق، وولاؤه له، وإن عجز: عاد قناً» (ص 233)."
+      },
+      {
+        id: 9,
+        type: "mcq",
+        level: "intermediate",
+        levelLabel: "الفهم والقيود",
+        page: "ص 234",
+        question: "من أيّ جزء من تركة السيد تعتق «أمّ الولد» بموته؟",
+        options: [
+          "من ثلث ماله فقط كالوصية.",
+          "من كل ماله.",
+          "من نصيب ولدها خاصة.",
+          "لا تعتق إلا إذا رضي الورثة."
+        ],
+        correct: 1,
+        explanation: "قال المصنف: «تعتق بموته من كل ماله»، فلا تُحاصّ في الثلث ولا تتوقف حريتها على إذن الورثة.",
+        benefit: "الفرق بين أمّ الولد والمُدبَّر: المُدبَّر في المذهب يُعتق من الثلث غالباً كالوصية، أما أم الولد فتُعتق من رأس المال (كل ماله) تكريماً للأمومة.",
+        wrongReasons: [
+          "ليست مقيدة بالثلث، بل تعتق من كل ماله.",
+          "",
+          "لا تتوقف على نصيب الولد؛ فقد يكون الولد ميتاً أصلاً كما سبق في النص.",
+          "عتقها ثابت بالشرع بمجرد موت السيد ولا يتوقف على إذن الورثة."
+        ],
+        sourceQuote: "«صارت أم ولد له، تعتق بموته من كل ماله» (ص 234)."
+      },
+      {
+        id: 10,
+        type: "mcq",
+        level: "intermediate",
+        levelLabel: "الفهم والقيود",
+        page: "ص 234",
+        question: "ما التصرفات الجائزة في «أمّ الولد» وما التصرفات الممنوعة؟",
+        options: [
+          "يصح بيعها ووقفها، ولا يصح وطؤها أو خدمتها.",
+          "أحكامها أحكام الأمة في الوطء والخدمة والإجارة، لا في نقل الملك في رقبتها كالوقف والبيع والرهن.",
+          "يصح رهنها ووقفها، ولا تصح إجارتها.",
+          "تأخذ أحكام الحرّة تماماً بمجرد الولادة فلا تُستخدم ولا تُؤجر."
+        ],
+        correct: 1,
+        explanation: "أم الولد تبقى مملوكةً في الانتفاع (وطء وخدمة وإجارة)، لكن يُمنع نقل ملك رقبتها أو ما يفضي إلى ذلك كالوقف والبيع والرهن حفظاً لحقها في العتق بموت سيدها.",
+        benefit: "الضابط الجامع: كل تصرف يزيل الملك أو يهدّد عتقها عند الموت ممنوع، وكل انتفاع لا ينقل الرقبة باقٍ على الأصل.",
+        wrongReasons: [
+          "العكس تماماً: البيع والوقف ممنوعان في حق أم الولد، والوطء والخدمة جائزان.",
+          "",
+          "الرهن والوقف كلاهما من التصرفات الممنوعة في رقبة أم الولد، أما الإجارة فجائزة.",
+          "تأخذ أحكام الأمة في الخدمة والإجارة والوطء، ولا تتحرر إلا بموت سيدها."
+        ],
+        sourceQuote: "«وأحكام أم الولد: أحكام الأمة — من وطء، وخدمة، وإجارة، ونحوه —؛ لا في نقل الملك في رقبتها، ولا بما يُراد له — كوقف، وبيع، ورهن، ونحوه —» (ص 234)."
+      },
+      {
+        id: 11,
+        type: "mcq",
+        level: "intermediate",
+        levelLabel: "الفهم والقيود",
+        page: "ص 235",
+        question: "ما حكم خِطبة المعتدّة من وفاة، والمُبانة بالثلاث؟",
+        options: [
+          "يُباح التصريح والتعريض معاً.",
+          "يحرم التصريح بخطبتها، ويُباح التعريض.",
+          "يحرم التصريح والتعريض معاً.",
+          "يُكره التصريح فقط ولا يحرم."
+        ],
+        correct: 1,
+        explanation: "قال المصنف: «ويحرم التصريح بخطبة المعتدة من وفاة، والمبانة — دون التعريض —»؛ فيجوز التعريض لأن العلاقة الزوجية قد انقطعت تماماً.",
+        benefit: "التصريح يقطع بأنها قد تستعجل انقضاء عدتها أو تكذب فيها، أما التعريض فيفتح باب الرغبة بلطف دون التزام صريح.",
+        wrongReasons: [
+          "التصريح حرام في العدة، وإنما يُباح التعريض فقط.",
+          "",
+          "تحريم التصريح والتعريض معاً إنما هو لغير الزوج في الرجعية أو المبانة بدون الثلاث.",
+          "حكم التصريح هو التحريم الصريح لا مجرد الكراهة."
+        ],
+        sourceQuote: "«ويحرم التصريح بخطبة المعتدة من وفاة، والمبانة — دون التعريض —» (ص 235)."
+      },
+      {
+        id: 12,
+        type: "mcq",
+        level: "intermediate",
+        levelLabel: "الفهم والقيود",
+        page: "ص 235",
+        question: "ما حكم التصريح والتعريض في خِطبة «المبانة بدون الثلاث (كالرجعية)»؟",
+        options: [
+          "يحرمان على الزوج وعلى غيره سواء.",
+          "يُباحان لزوجها الذي أبانها بدون الثلاث، ويحرمان منها على غير زوجها.",
+          "يُباح التعريض لغير زوجها ويحرم التصريح.",
+          "يُباحان لغير زوجها بعد انقضاء شهر."
+        ],
+        correct: 1,
+        explanation: "الرجعية والمبانة بدون الثلاث (كالمختلعة أو المطلقة طلقة واحدة بعوض) تحل لزوجها الأول بعقد أو رجعة، فيُباحان له ويحرمان على غيره.",
+        benefit: "حكمة المنع على غير الزوج: صيانة حق الزوج الأول في مراجعتها أو تجديد العقد معها، ولأن الرجعية في حكم الزوجة.",
+        wrongReasons: [
+          "لا يحرمان على زوجها، بل يُباحان له خاصة.",
+          "",
+          "غير الزوج يحرم عليه التصريح والتعريض معاً في حقها.",
+          "لا يُباحان لغير زوجها قبل انقضاء العدة."
+        ],
+        sourceQuote: "«ويُباحان لمن أبانها بدون الثلاثة — كرجعيّته —. ويحرمان منها على غير زوجها» (ص 235)."
+      },
+      {
+        id: 13,
+        type: "tf",
+        level: "intermediate",
+        levelLabel: "الفهم والقيود",
+        page: "ص 235",
+        question: "صح أم خطأ: يُباح للخاطب أن ينظر من المخطوبة إلى ما يظهر غالباً مرةً واحدة فقط، ويحرم عليه تكرار النظر.",
+        options: [
+          "صحيح؛ النظر للمخطوبة مقصور على مرة واحدة فقط.",
+          "خطأ؛ له نظر ما يظهر غالباً مراراً، بشرط أن يكون بلا خلوة."
+        ],
+        correct: 1,
+        explanation: "قال المصنف: «وله نظر ما يظهر غالباً مراراً، بلا خلوة»؛ فالتكرار جائز إذا احتاج إليه للتحقق والتأمل، لكن تُمنع الخلوة.",
+        benefit: "تقييد الجواز بـ«بلا خلوة» وبـ«ما يظهر غالباً» (كالوجه واليدين والقدمين والرقبة على المذهب) يجمع بين مصلحة التعرف والضبط الشرعي.",
+        wrongReasons: [
+          "نصّ المتن على كلمة «مراراً»، فلا يُقصر النظر على مرة واحدة.",
+          ""
+        ],
+        sourceQuote: "«وله نظر ما يظهر غالباً مراراً، بلا خلوة» (ص 235)."
+      },
+      {
+        id: 14,
+        type: "match",
+        level: "intermediate",
+        levelLabel: "الفهم والقيود",
+        page: "ص 235",
+        question: "اربط كل حالة من أحوال الخِطبة بحكمها في المتن:",
+        pairs: [
+          { prompt: "المعتدة من وفاة والمبانة بالثلاث", answer: "يحرم التصريح ويباح التعريض" },
+          { prompt: "الرجعية والمبانة بدون الثلاث لغير زوجها", answer: "يحرم التصريح والتعريض معاً" },
+          { prompt: "إجابة ولي مجبرة أو غير المجبرة لمسلم", answer: "حَرُم على غيره خطبتها" },
+          { prompt: "إذا رُدّ الخاطب أو أَذِن أو جُهلت الحال", answer: "جازت خطبتها" }
+        ],
+        explanation: "هذا تلخيص جامع لأحكام الخطبة في ص 235: التمييز في العدة بين الوفاة/البائن بالثلاث والرجعية، وتحريم الخطبة على خطبة المسلم بعد الإجابة ما لم يردّ أو يأذن أو تُجهل الحال.",
+        benefit: "ربط «الإجابة» بالتحريم و«الرد/الإذن/جهل الحال» بالجواز يمنع التعدي على حقوق الخاطبين ويحفظ المودة في المجتمع.",
+        sourceQuote: "«فإن أجاب وليّ مجبرة، أو أجابت غير المجبرة لمسلم: حَرُم على غيره خطبتها. وإن رُدّ، أو أَذِن، أو جُهلت الحال: جاز» (ص 235)."
+      },
+      {
+        id: 15,
+        type: "mcq",
+        level: "advanced",
+        levelLabel: "الدقائق والشروط",
+        page: "ص 234",
+        question: "ما الصور الثلاث التي تصير فيها الأَمَة «أمّ ولدٍ» للواطئ الحرّ إذا أولدها؟",
+        options: [
+          "أمته الخاصة فقط دون غيرها.",
+          "أمته، أو أمةً له ولغيره (مشتركة)، أو أمةَ ولده.",
+          "أمته، أو أمة زوجته، أو أمة أجنبي.",
+          "أمةً استأجرها فقط."
+        ],
+        correct: 1,
+        explanation: "قال المصنف: «إذا أولدَ حرٌّ أمته، أو أمةً له ولغيره، أو أمةَ ولده، خُلق ولده حراً... صارت أم ولد له».",
+        benefit: "السبب في أمة ولده: أن للوالد حقاً في مال ولده («أنت ومالك لأبيك»)، وفي المشتركة: تغليباً للحرية وسرايةً لنصيبه.",
+        wrongReasons: [
+          "لم يقتصر المصنف على أمته الخاصة، بل زاد المشتركة وأمة ولده.",
+          "",
+          "أمة الزوجة أو الأجنبي لا تصير أم ولد للواطئ بهذه الصورة.",
+          "الأمة المستأجرة ليست مملوكةً له ولا لولده."
+        ],
+        sourceQuote: "«إذا أولد حرٌّ أمته، أو أمةً له ولغيره، أو أمةَ ولده، خُلق ولده حراً» (ص 234)."
+      },
+      {
+        id: 16,
+        type: "mcq",
+        level: "advanced",
+        levelLabel: "الدقائق والشروط",
+        page: "ص 235",
+        question: "ما المثال التطبيقي الذي ذكره المصنف لـ «التعريض» في الخطبة وجواب المرأة عليه؟",
+        options: [
+          "«أريد الزواج بك بعد عدتك» وتُجيبه: «وأنا موافقة».",
+          "«إني في مثلك لراغب»، وتُجيبه: «ما يُرغَب عنك» ونحوهما.",
+          "«تزوجيني الآن» وتُجيبه: «نعم».",
+          "«أنتِ خير النساء» وتُجيبه: «بارك الله فيك»."
+        ],
+        correct: 1,
+        explanation: "قال المصنف: «والتعريض: إني في مثلك لراغب؛ وتُجيبه: ما يُرغب عنك، ونحوهما».",
+        benefit: "الفرق بين التصريح والتعريض: التصريح لا يحتمل إلا النكاح، أما التعريض فهو لفظ محتمل يُفهم منه الرغبة دون نطق صريح بالعقد.",
+        wrongReasons: [
+          "قوله «أريد الزواج بك بعد عدتك» تصريح محرم لا تعريض.",
+          "",
+          "هذا إيجاب وقبول صريح ومباشر ولا يجوز في العدة.",
+          "هذا ثناء عام لم يمثّل به المصنف في المتن."
+        ],
+        sourceQuote: "«والتعريض: إني في مثلك لراغب؛ وتُجيبه: ما يُرغب عنك، ونحوهما» (ص 235)."
+      },
+      {
+        id: 17,
+        type: "mcq",
+        level: "advanced",
+        levelLabel: "الدقائق والشروط",
+        page: "ص 235",
+        question: "ما المواصفات الخمس المسنونة في الزوجة، ومتى يُسنّ عقد النكاح وبأيّ خطبة؟",
+        options: [
+          "واحدة، ديّنة، قريبة، ثيّب، ولود؛ ويُسن العقد صباح الاثنين.",
+          "واحدة، ديّنة، أجنبية، بكر، ولود؛ ويُسن العقد يوم الجمعة مساءً بخطبة ابن مسعود.",
+          "واحدة، غنية، أجنبية، بكر، حسيبة؛ ويُسن العقد يوم الخميس.",
+          "اثنتان، ديّنة، قريبة، بكر، ولود؛ ويُسن العقد بعد الفجر."
+        ],
+        correct: 1,
+        explanation: "قال المصنف: «ويُسنّ نكاح واحدةٍ، ديّنةٍ، أجنبيةٍ، بكرٍ، ولودٍ... ويُسنّ العقد يوم الجمعة مساءً، بخطبة ابن مسعود رضي الله عنه».",
+        benefit: "قوله «أجنبية» أي ليست من القرابة القريبة؛ لما فيه من اتساع المصاهرة ونجابة الولد، و«مساء الجمعة» رجاء موافقة ساعة الإجابة.",
+        wrongReasons: [
+          "المسنون في المتن «أجنبية» و«بكر»، ووقت العقد «الجمعة مساءً» لا صباح الاثنين.",
+          "",
+          "لم يذكر المصنف الغنى والحسب في هذه الخصال الخمس.",
+          "المسنون «واحدة» و«أجنبية» و«مساء الجمعة»."
+        ],
+        sourceQuote: "«ويُسن نكاح واحدة، ديّنة، أجنبية، بكر، ولود... ويُسن العقد يوم الجمعة مساءً، بخطبة ابن مسعود رضي الله عنه» (ص 235)."
+      },
+      {
+        id: 18,
+        type: "mcq",
+        level: "advanced",
+        levelLabel: "الدقائق والشروط",
+        page: "ص 236",
+        question: "ما الألفاظ التي لا يصح عقد النكاح ممن «يحسن العربية» بغيرها عند الحنابلة؟",
+        options: [
+          "أي لفظ يدل على التمليك أو الهبة.",
+          "الإيجاب: «زوّجتُ» أو «أنكحتُ»؛ والقبول: «قبلتُ هذا النكاح» أو «تزوّجتها» أو «تزوّجتُ» أو «قبلتُ».",
+          "«وهبتُك» أو «ملّكتُك» فقط.",
+          "«أنكحتُ» في الإيجاب فقط دون «زوّجتُ»."
+        ],
+        correct: 1,
+        explanation: "قال المصنف: «ولا يصح ممّن يحسن العربية بغير لفظ: زوّجتُ، أو أنكحتُ، وقبلتُ هذا النكاح، أو تزوّجتها، أو تزوّجتُ، أو قبلتُ».",
+        benefit: "اشترط المذهب هذه الألفاظ الصريحة لخطورة عقد النكاح وما يترتب عليه من حلّ الفروج، بخلاف البيع الذي ينعقد بالمعاطاة وبكل لفظ يدل عليه.",
+        wrongReasons: [
+          "لا ينعقد النكاح بلفظ التمليك أو الهبة عند الحنابلة لمن يحسن العربية.",
+          "",
+          "لفظ الهبة والتمليك لا يصح بهما النكاح على المذهب.",
+          "يصح الإيجاب بلفظي «زوّجت» و«أنكحت» كلاهما."
+        ],
+        sourceQuote: "«ولا يصح ممن يحسن العربية بغير لفظ: زوّجت، أو أنكحت، وقبلت هذا النكاح، أو تزوّجتها، أو تزوّجت، أو قبلت» (ص 236)."
+      },
+      {
+        id: 19,
+        type: "mcq",
+        level: "advanced",
+        levelLabel: "الدقائق والشروط",
+        page: "ص 236",
+        question: "ما حكم من «جهل» ألفاظ النكاح العربية (زوّجتُ، أنكحتُ، قبلتُ...)؟",
+        options: [
+          "يجب عليه تعلّمها أولاً ولا يصح عقده قبل ذلك.",
+          "لم يلزمه تعلّمهما، وكفاه معناهما الخاص بكل لسان.",
+          "يُوكّل غيره وجوباً ولا يباشر العقد بلغته.",
+          "يكفيه أن يقول أي لفظ عربي ولو لم يفهم معناه."
+        ],
+        correct: 1,
+        explanation: "قال المصنف: «ومن جهلهما: لم يلزمه تعلّمهما، وكفاه معناهما الخاص بكل لسان».",
+        benefit: "هذه المسألة تطبيق مباشر لقاعدة «المشقة تجلب التيسير»؛ فلا يُكلَّف الأعجمي أو الجاهل بتعلم العربية لصحة نكاحه، بل يكفيه المعنى الخاص للنكاح بلغته.",
+        wrongReasons: [
+          "نصّ المصنف على أنه «لم يلزمه تعلّمهما».",
+          "",
+          "يجوز له أن يعقد بلغته بالمعنى الخاص دون إلزام بالتوكيل أو التعلم.",
+          "يشترط أن يأتي بالمعنى الخاص للنكاح بلسانه الذي يفهمه."
+        ],
+        sourceQuote: "«ومن جهلهما: لم يلزمه تعلّمهما، وكفاه معناهما الخاص بكل لسان» (ص 236)."
+      },
+      {
+        id: 20,
+        type: "tf",
+        level: "advanced",
+        levelLabel: "الدقائق والشروط",
+        page: "ص 236",
+        question: "صح أم خطأ: إذا تأخّر القبول عن الإيجاب في مجلس العقد بطل النكاح مطلقاً، ولو لم يتشاغلا بما يقطعه.",
+        options: [
+          "صحيح؛ يشترط اتصال القبول بالإيجاب فوراً بلا أي تراخٍ.",
+          "خطأ؛ إن تأخّر عن الإيجاب صحّ ما داما في المجلس ولم يتشاغلا بما يقطعه، وإنما يبطل إذا تفرّقا قبله أو تقدّم القبول."
+        ],
+        correct: 1,
+        explanation: "قال المصنف: «فإن تقدّم القبول: لم يصح. وإن تأخّر عن الإيجاب: صحّ ما داما في المجلس ولم يتشاغلا بما يقطعه. وإن تفرّقا قبله: بطل».",
+        benefit: "تراخي القبول اليسير في المجلس لا يضر ما دام المجلس قائماً ولم يدخل بينهما كلام أجنبي أو عمل يقطع صلة العقد.",
+        wrongReasons: [
+          "القبول يجوز تأخره عن الإيجاب ما داما في المجلس ولم يتشاغلا بما يقطعه.",
+          ""
+        ],
+        sourceQuote: "«فإن تقدّم القبول: لم يصح. وإن تأخّر عن الإيجاب: صح ما داما في المجلس ولم يتشاغلا بما يقطعه. وإن تفرّقا قبله: بطل» (ص 236)."
+      }
+    ];
+
+    const LETTERS = ["أ", "ب", "ج", "د"];
+    const STORAGE_KEY = "zad_al_mustaqni_quiz_v1";
+
+    const state = {
+      level: "all",
+      mode: "quiz",
+      layout: "focus",
+      focusIdx: 0,
+      mistakesOnly: false,
+      dark: false,
+      order: QUESTIONS.map(q => q.id),
+      optionMaps: {},
+      matchOptionMaps: {},
+      answers: {},
+      confidence: {},
+      openSources: {}
+    };
+
+    const el = {
+      themeBtn: document.getElementById("themeBtn"),
+      levelTabs: document.getElementById("levelTabs"),
+      modeQuizBtn: document.getElementById("modeQuizBtn"),
+      modeReviewBtn: document.getElementById("modeReviewBtn"),
+      layoutToggleBtn: document.getElementById("layoutToggleBtn"),
+      shuffleBtn: document.getElementById("shuffleBtn"),
+      resetBtn: document.getElementById("resetBtn"),
+      mistakesOnlyBtn: document.getElementById("mistakesOnlyBtn"),
+      progressText: document.getElementById("progressText"),
+      scoreText: document.getElementById("scoreText"),
+      progressFill: document.getElementById("progressFill"),
+      summaryCard: document.getElementById("summaryCard"),
+      summaryScore: document.getElementById("summaryScore"),
+      summaryMessage: document.getElementById("summaryMessage"),
+      levelStats: document.getElementById("levelStats"),
+      copyScoreBtn: document.getElementById("copyScoreBtn"),
+      copyMistakesBtn: document.getElementById("copyMistakesBtn"),
+      summaryResetBtn: document.getElementById("summaryResetBtn"),
+      summaryMistakesBtn: document.getElementById("summaryMistakesBtn"),
+      questionsContainer: document.getElementById("questionsContainer"),
+      focusNav: document.getElementById("focusNav"),
+      prevQBtn: document.getElementById("prevQBtn"),
+      nextQBtn: document.getElementById("nextQBtn"),
+      focusCounter: document.getElementById("focusCounter"),
+      toast: document.getElementById("toast")
+    };
+
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.toast.classList.remove("show"), 2400);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          dark: state.dark,
+          answers: state.answers,
+          confidence: state.confidence,
+          order: state.order,
+          optionMaps: state.optionMaps,
+          matchOptionMaps: state.matchOptionMaps
+        }));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (typeof parsed.dark === "boolean") state.dark = parsed.dark;
+        if (parsed.answers && typeof parsed.answers === "object") state.answers = parsed.answers;
+        if (parsed.confidence && typeof parsed.confidence === "object") state.confidence = parsed.confidence;
+        if (Array.isArray(parsed.order) && parsed.order.length === QUESTIONS.length) state.order = parsed.order;
+        if (parsed.optionMaps && typeof parsed.optionMaps === "object") state.optionMaps = parsed.optionMaps;
+        if (parsed.matchOptionMaps && typeof parsed.matchOptionMaps === "object") state.matchOptionMaps = parsed.matchOptionMaps;
+      } catch (e) {}
+    }
+
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function ensureOptionMaps(forceReshuffle = false) {
+      QUESTIONS.forEach(q => {
+        if (q.type === "mcq") {
+          if (forceReshuffle || !state.optionMaps[q.id] || state.optionMaps[q.id].length !== q.options.length) {
+            state.optionMaps[q.id] = shuffleArray(q.options.map((_, i) => i));
+          }
+        } else if (q.type === "match") {
+          if (forceReshuffle || !state.matchOptionMaps[q.id] || state.matchOptionMaps[q.id].length !== q.pairs.length) {
+            state.matchOptionMaps[q.id] = shuffleArray(q.pairs.map(p => p.answer));
+          }
+        }
+      });
+    }
+
+    function applyTheme() {
+      document.body.classList.toggle("dark", state.dark);
+      el.themeBtn.textContent = state.dark ? "الوضع النهاري" : "الوضع الليلي";
+    }
+
+    function getOptionOrder(q) {
+      if (q.type === "match") return null;
+      if (state.optionMaps[q.id] && state.optionMaps[q.id].length === q.options.length) {
+        return state.optionMaps[q.id];
+      }
+      return q.options.map((_, i) => i);
+    }
+
+    function isQuestionAnswered(q) {
+      return state.answers[q.id] !== undefined;
+    }
+
+    function isQuestionCorrect(q) {
+      const ans = state.answers[q.id];
+      if (ans === undefined) return false;
+      if (q.type === "match") return Boolean(ans.isCorrect);
+      return ans === q.correct;
+    }
+
+    function getFilteredQuestions() {
+      const byId = new Map(QUESTIONS.map(q => [q.id, q]));
+      return state.order
+        .map(id => byId.get(id))
+        .filter(q => {
+          if (!q) return false;
+          if (state.level !== "all" && q.level !== state.level) return false;
+          if (state.mistakesOnly) {
+            return isQuestionAnswered(q) && !isQuestionCorrect(q);
+          }
+          return true;
+        });
+    }
+
+    function computeStats() {
+      const visible = QUESTIONS.filter(q => state.level === "all" || q.level === state.level);
+      let answered = 0;
+      let correct = 0;
+      let mistakes = 0;
+      let unsureCorrect = 0;
+
+      visible.forEach(q => {
+        if (isQuestionAnswered(q)) {
+          answered++;
+          if (isQuestionCorrect(q)) {
+            correct++;
+            if (state.confidence[q.id] === "unsure") unsureCorrect++;
+          } else {
+            mistakes++;
+          }
+        }
+      });
+
+      return { total: visible.length, answered, correct, mistakes, unsureCorrect };
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("تعذر النسخ التلقائي");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function updateProgressAndSummary() {
+      const stats = computeStats();
+      el.progressText.textContent = `أجبت عن ${stats.answered} من ${stats.total} سؤالاً`;
+      el.scoreText.textContent = `النتيجة: ${stats.correct} / ${stats.answered}`;
+      const pct = stats.total > 0 ? Math.round((stats.answered / stats.total) * 100) : 0;
+      el.progressFill.style.width = `${pct}%`;
+
+      el.mistakesOnlyBtn.style.display = stats.mistakes > 0 && state.mode === "quiz" ? "inline-flex" : "none";
+      el.mistakesOnlyBtn.classList.toggle("active", state.mistakesOnly);
+
+      if (state.mode === "quiz" && stats.total > 0 && stats.answered === stats.total) {
+        el.summaryCard.classList.add("visible");
+        el.summaryScore.textContent = `${stats.correct} / ${stats.total}`;
+        const scorePct = Math.round((stats.correct / stats.total) * 100);
+        let msg = `نسبة إتقانك ${scorePct}%`;
+        if (scorePct >= 85) msg += " — إتقان ممتاز لأبواب العتق والنكاح!";
+        else if (scorePct >= 65) msg += " — جيد جداً! راجع الأخطاء لتثبيت الضوابط.";
+        else msg += " — راجع التعليلات والنص الأصلي ثم أعد المحاولة.";
+        if (stats.unsureCorrect > 0) {
+          msg += ` (منها ${stats.unsureCorrect} إجابات صحيحة كنت شاكاً فيها — يستحسن تثبيتها).`;
+        }
+        el.summaryMessage.textContent = msg;
+
+        const levels = [
+          { key: "basic", label: "الأساسيات" },
+          { key: "intermediate", label: "الفهم والقيود" },
+          { key: "advanced", label: "الدقائق والشروط" }
+        ];
+        el.levelStats.innerHTML = levels.map(lv => {
+          const qs = QUESTIONS.filter(q => q.level === lv.key);
+          const right = qs.filter(q => isQuestionCorrect(q)).length;
+          return `<div class="stat-box"><span>${lv.label}</span><strong>${right} / ${qs.length}</strong></div>`;
+        }).join("");
+
+        el.summaryMistakesBtn.style.display = stats.mistakes > 0 ? "inline-flex" : "none";
+        el.copyMistakesBtn.style.display = stats.mistakes > 0 ? "inline-flex" : "none";
+      } else {
+        el.summaryCard.classList.remove("visible");
+      }
+    }
+
+    function buildFeedbackHtml(q, isReview) {
+      const answered = isQuestionAnswered(q);
+      if (!isReview && !answered) return "";
+
+      const sourceBlock = `
+        <button type="button" class="btn source-toggle" data-source-qid="${q.id}">
+          ${state.openSources[q.id] ? "إخفاء النص الأصلي" : "عرض النص الأصلي من الكتاب"}
+        </button>
+        <div class="source-quote ${state.openSources[q.id] ? "open" : ""}" id="source-${q.id}">
+          <strong>النص من زاد المستقنع:</strong> ${q.sourceQuote}
+        </div>
+      `;
+
+      if (isReview) {
+        return `
+          <div class="feedback-box feedback-answer">
+            <strong>تفسير الجواب الصحيح:</strong> ${q.explanation}
+          </div>
+          <div class="feedback-box feedback-benefit">
+            <strong>فائدة فقهية:</strong> ${q.benefit}
+          </div>
+          ${sourceBlock}
+        `;
+      }
+
+      if (isQuestionCorrect(q)) {
+        return `
+          <div class="feedback-box feedback-correct">
+            <strong>إجابة صحيحة!</strong> ${q.explanation}
+          </div>
+          <div class="feedback-box feedback-benefit">
+            <strong>فائدة إضافية لك:</strong> ${q.benefit}
+          </div>
+          ${sourceBlock}
+        `;
+      }
+
+      if (q.type === "match") {
+        const userPairs = state.answers[q.id].pairs;
+        const wrongItems = q.pairs
+          .map((p, idx) => userPairs[idx] !== p.answer ? `• <strong>${p.prompt}:</strong> الصواب هو «${p.answer}»` : null)
+          .filter(Boolean)
+          .join("<br>");
+        return `
+          <div class="feedback-box feedback-wrong">
+            <strong>مواضع الخطأ في المطابقة:</strong><br>${wrongItems}
+          </div>
+          <div class="feedback-box feedback-answer">
+            <strong>تفسير الجواب الصحيح:</strong> ${q.explanation}
+          </div>
+          ${sourceBlock}
+        `;
+      }
+
+      const origIdx = state.answers[q.id];
+      const wrongReason = (q.wrongReasons && q.wrongReasons[origIdx])
+        ? q.wrongReasons[origIdx]
+        : "هذا الخيار لا يطابق ما قرّره المصنّف في هذا الموضع.";
+
+      return `
+        <div class="feedback-box feedback-wrong">
+          <strong>بيان الخطأ في اختيارك:</strong> ${wrongReason}
+        </div>
+        <div class="feedback-box feedback-answer">
+          <strong>تفسير الجواب الصحيح:</strong> ${q.explanation}
+        </div>
+        ${sourceBlock}
+      `;
+    }
+
+    function renderQuestionCard(q, idx) {
+      const isReview = state.mode === "review";
+      const answered = isQuestionAnswered(q);
+      const showFeedback = isReview || answered;
+      const typeLabel = q.type === "match" ? "مطابقة" : (q.type === "tf" ? "صح / خطأ" : "اختيار متعدد");
+      const levelClass = `tag-${q.level}`;
+      const conf = state.confidence[q.id];
+
+      const confidenceHtml = (!isReview && !answered) ? `
+        <div class="confidence-bar">
+          <span>مستوى ثقتك (اختياري):</span>
+          <button type="button" class="conf-btn ${conf === "sure" ? "active-sure" : ""}" data-conf-qid="${q.id}" data-conf="sure">متأكد</button>
+          <button type="button" class="conf-btn ${conf === "unsure" ? "active-unsure" : ""}" data-conf-qid="${q.id}" data-conf="unsure">شاكك</button>
+        </div>
+      ` : "";
+
+      let bodyHtml = "";
+      if (q.type === "match") {
+        const allAnswers = (state.matchOptionMaps[q.id] && state.matchOptionMaps[q.id].length === q.pairs.length) ? state.matchOptionMaps[q.id] : q.pairs.map(p => p.answer);
+        const savedPairs = answered ? state.answers[q.id].pairs : [];
+        bodyHtml = `
+          <div class="match-grid" data-match-qid="${q.id}">
+            ${q.pairs.map((p, pIdx) => {
+              let rowCls = "match-row";
+              if (showFeedback) {
+                if (isReview || savedPairs[pIdx] === p.answer) rowCls += " correct";
+                else rowCls += " wrong";
+              }
+              const currentVal = isReview ? p.answer : (savedPairs[pIdx] || "");
+              return `
+                <div class="${rowCls}">
+                  <div class="match-prompt">${p.prompt}</div>
+                  <select class="match-select" data-pair-idx="${pIdx}" ${(isReview || answered) ? "disabled" : ""}>
+                    <option value="">-- اختر المناسب --</option>
+                    ${allAnswers.map(ans => `<option value="${ans.replace(/"/g, "&quot;")}" ${currentVal === ans ? "selected" : ""}>${ans}</option>`).join("")}
+                  </select>
+                </div>
+              `;
+            }).join("")}
+          </div>
+          ${(!isReview && !answered) ? `<button type="button" class="btn btn-primary match-submit" data-submit-match="${q.id}">تحقّق من المطابقة</button>` : ""}
+        `;
+      } else {
+        const optOrder = getOptionOrder(q);
+        bodyHtml = `
+          <div class="options">
+            ${optOrder.map((origIdx, displayIdx) => {
+              let cls = "option-btn";
+              if (showFeedback) {
+                if (origIdx === q.correct) cls += " correct";
+                else if (answered && origIdx === state.answers[q.id]) cls += " wrong";
+              }
+              const disabledAttr = (isReview || answered) ? "disabled" : "";
+              const label = q.type === "tf" ? (origIdx === 0 ? "✓" : "✕") : LETTERS[displayIdx];
+              return `
+                <button type="button" class="${cls}" data-qid="${q.id}" data-orig-opt="${origIdx}" ${disabledAttr}>
+                  <span class="option-letter">${label}</span>
+                  <span>${q.options[origIdx]}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      return `
+        <article class="q-card" id="q-${q.id}">
+          <div class="q-header">
+            <div class="q-tags">
+              <span class="tag ${levelClass}">${q.levelLabel}</span>
+              <span class="tag tag-type">${typeLabel}</span>
+              <span class="tag tag-page">${q.page}</span>
+            </div>
+            <span class="q-number">سؤال ${idx + 1}</span>
+          </div>
+          ${confidenceHtml}
+          <div class="q-text">${q.question}</div>
+          ${bodyHtml}
+          <div class="feedback-stack ${showFeedback ? "visible" : ""}">
+            ${buildFeedbackHtml(q, isReview)}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderQuestions() {
+      const list = getFilteredQuestions();
+      if (list.length === 0) {
+        el.questionsContainer.innerHTML = `<div class="empty-state">لا توجد أسئلة مطابقة للتصفية الحالية.</div>`;
+        el.focusNav.classList.remove("visible");
+        updateProgressAndSummary();
+        return;
+      }
+
+      if (state.layout === "focus") {
+        if (state.focusIdx >= list.length) state.focusIdx = list.length - 1;
+        if (state.focusIdx < 0) state.focusIdx = 0;
+        const currentQ = list[state.focusIdx];
+        el.questionsContainer.innerHTML = renderQuestionCard(currentQ, state.focusIdx);
+        el.focusNav.classList.add("visible");
+        el.focusCounter.textContent = `${state.focusIdx + 1} / ${list.length}`;
+        el.prevQBtn.disabled = state.focusIdx === 0;
+        el.nextQBtn.disabled = state.focusIdx === list.length - 1;
+      } else {
+        el.questionsContainer.innerHTML = list.map((q, idx) => renderQuestionCard(q, idx)).join("");
+        el.focusNav.classList.remove("visible");
+      }
+
+      el.layoutToggleBtn.classList.toggle("active", state.layout === "focus");
+      el.layoutToggleBtn.textContent = state.layout === "focus" ? "عرض جميع الأسئلة" : "وضع التركيز (سؤال بسؤال)";
+
+      updateProgressAndSummary();
+    }
+
+    el.questionsContainer.addEventListener("click", (e) => {
+      const confBtn = e.target.closest("button[data-conf-qid]");
+      if (confBtn) {
+        const qid = Number(confBtn.dataset.confQid);
+        const val = confBtn.dataset.conf;
+        state.confidence[qid] = state.confidence[qid] === val ? undefined : val;
+        saveState();
+        renderQuestions();
+        return;
+      }
+
+      const srcBtn = e.target.closest("button[data-source-qid]");
+      if (srcBtn) {
+        const qid = Number(srcBtn.dataset.sourceQid);
+        state.openSources[qid] = !state.openSources[qid];
+        renderQuestions();
+        return;
+      }
+
+      const matchSubmit = e.target.closest("button[data-submit-match]");
+      if (matchSubmit) {
+        const qid = Number(matchSubmit.dataset.submitMatch);
+        const q = QUESTIONS.find(x => x.id === qid);
+        const grid = el.questionsContainer.querySelector(`.match-grid[data-match-qid="${qid}"]`);
+        const selects = Array.from(grid.querySelectorAll("select.match-select"));
+        const chosen = selects.map(s => s.value);
+        if (chosen.some(v => !v)) {
+          showToast("اختر إجابة لكل بند قبل التحقق");
+          return;
+        }
+        const isCorrect = q.pairs.every((p, idx) => chosen[idx] === p.answer);
+        state.answers[qid] = { pairs: chosen, isCorrect };
+        saveState();
+        renderQuestions();
+        return;
+      }
+
+      const optBtn = e.target.closest(".option-btn");
+      if (!optBtn || optBtn.disabled || state.mode === "review") return;
+      const qid = Number(optBtn.dataset.qid);
+      const origOpt = Number(optBtn.dataset.origOpt);
+      if (state.answers[qid] !== undefined) return;
+      state.answers[qid] = origOpt;
+      saveState();
+      renderQuestions();
+    });
+
+    el.themeBtn.addEventListener("click", () => {
+      state.dark = !state.dark;
+      applyTheme();
+      saveState();
+    });
+
+    el.levelTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-level]");
+      if (!btn) return;
+      state.level = btn.dataset.level;
+      state.mistakesOnly = false;
+      state.focusIdx = 0;
+      el.levelTabs.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderQuestions();
+    });
+
+    el.modeQuizBtn.addEventListener("click", () => {
+      state.mode = "quiz";
+      ensureOptionMaps(true);
+      el.modeQuizBtn.classList.add("active");
+      el.modeReviewBtn.classList.remove("active");
+      renderQuestions();
+    });
+
+    el.modeReviewBtn.addEventListener("click", () => {
+      state.mode = "review";
+      state.mistakesOnly = false;
+      el.modeReviewBtn.classList.add("active");
+      el.modeQuizBtn.classList.remove("active");
+      renderQuestions();
+    });
+
+    el.layoutToggleBtn.addEventListener("click", () => {
+      state.layout = state.layout === "list" ? "focus" : "list";
+      state.focusIdx = 0;
+      renderQuestions();
+    });
+
+    el.prevQBtn.addEventListener("click", () => {
+      if (state.focusIdx > 0) {
+        state.focusIdx--;
+        renderQuestions();
+      }
+    });
+
+    el.nextQBtn.addEventListener("click", () => {
+      const list = getFilteredQuestions();
+      if (state.focusIdx < list.length - 1) {
+        state.focusIdx++;
+        renderQuestions();
+      }
+    });
+
+    el.shuffleBtn.addEventListener("click", () => {
+      for (let i = state.order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+      }
+      ensureOptionMaps(true);
+      state.focusIdx = 0;
+      saveState();
+      renderQuestions();
+      showToast("تم خلط الأسئلة والخيارات");
+    });
+
+    function resetQuiz() {
+      state.answers = {};
+      state.confidence = {};
+      state.openSources = {};
+      state.mistakesOnly = false;
+      state.focusIdx = 0;
+      state.mode = "quiz";
+      el.modeQuizBtn.classList.add("active");
+      el.modeReviewBtn.classList.remove("active");
+      saveState();
+      renderQuestions();
+      showToast("تمت إعادة الاختبار");
+    }
+
+    el.resetBtn.addEventListener("click", resetQuiz);
+    el.summaryResetBtn.addEventListener("click", resetQuiz);
+
+    function toggleMistakesOnly() {
+      state.mistakesOnly = !state.mistakesOnly;
+      state.focusIdx = 0;
+      renderQuestions();
+    }
+
+    el.mistakesOnlyBtn.addEventListener("click", toggleMistakesOnly);
+    el.summaryMistakesBtn.addEventListener("click", () => {
+      state.mistakesOnly = true;
+      state.focusIdx = 0;
+      renderQuestions();
+      el.questionsContainer.scrollIntoView({ behavior: "smooth" });
+    });
+
+    el.copyScoreBtn.addEventListener("click", () => {
+      const stats = computeStats();
+      const pct = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0;
+      const levels = [
+        { key: "basic", label: "الأساسيات" },
+        { key: "intermediate", label: "الفهم والقيود" },
+        { key: "advanced", label: "الدقائق والشروط" }
+      ];
+      const breakdown = levels.map(lv => {
+        const qs = QUESTIONS.filter(q => q.level === lv.key);
+        const right = qs.filter(q => isQuestionCorrect(q)).length;
+        return `- ${lv.label}: ${right}/${qs.length}`;
+      }).join("\n");
+      const text = `نتيجتي في اختبار مراجعة «زاد المستقنع» (ص 232–236):\nالنتيجة الكلية: ${stats.correct} / ${stats.total} (${pct}%)\n${breakdown}`;
+      copyText(text, "تم نسخ بطاقة النتيجة للمشاركة");
+    });
+
+    el.copyMistakesBtn.addEventListener("click", () => {
+      const wrongQs = QUESTIONS.filter(q => isQuestionAnswered(q) && !isQuestionCorrect(q));
+      if (wrongQs.length === 0) return;
+      const text = "ملخص الأخطاء للمراجعة — زاد المستقنع (ص 232–236):\n\n" +
+        wrongQs.map((q, i) => `${i + 1}. (${q.page}) ${q.question}\nالصواب: ${q.explanation}\nفائدة: ${q.benefit}`).join("\n\n");
+      copyText(text, "تم نسخ ملخص الأخطاء للمراجعة");
+    });
+
+    loadState();
+    ensureOptionMaps(false);
+    saveState();
+    applyTheme();
+    renderQuestions();
+  </script>
+</body>
+</html>
