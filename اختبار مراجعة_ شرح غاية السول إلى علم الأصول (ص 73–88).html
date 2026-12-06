@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار مراجعة: شرح غاية السول إلى علم الأصول (ص 73–88)</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-alt: #f0ece3;
+      --border: #dfd8ca;
+      --text: #1f2421;
+      --text-muted: #5b635e;
+      --primary: #17594a;
+      --primary-light: #e5f0ed;
+      --primary-hover: #114438;
+      --accent: #b07d2b;
+      --accent-light: #fbf4e6;
+      --success: #1b6e42;
+      --success-bg: #e8f6ee;
+      --danger: #b42318;
+      --danger-bg: #fdeceb;
+      --option-bg: #fcfbf8;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(31, 36, 33, 0.06);
+    }
+
+    body.dark {
+      --bg: #121614;
+      --surface: #1b221f;
+      --surface-alt: #242d29;
+      --border: #313d37;
+      --text: #eef2ef;
+      --text-muted: #a6b2ab;
+      --primary: #34a88f;
+      --primary-light: #18362f;
+      --primary-hover: #2b917b;
+      --accent: #e0a94c;
+      --accent-light: #2d2516;
+      --success: #38b873;
+      --success-bg: #143222;
+      --danger: #f0655a;
+      --danger-bg: #361816;
+      --option-bg: #202824;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Amiri", "Noto Naskh Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      padding: 16px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #17594a 0%, #0f3d33 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-main {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #f3e6cc;
+      font-size: 0.82rem;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .hero p {
+      font-size: 0.93rem;
+      color: #d8e8e3;
+    }
+
+    .theme-btn {
+      font-family: inherit;
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .theme-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .controls-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-alt);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-accent {
+      background: var(--accent-light);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-accent.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #25856f);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .summary-card.visible {
+      display: block;
+    }
+
+    .summary-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .score-big {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .level-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+    }
+
+    .stat-box strong {
+      display: block;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tag {
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .tag-basic { background: #e6f4ea; color: #137333; }
+    .tag-intermediate { background: #fef3dc; color: #8a5a00; }
+    .tag-advanced { background: #f3e8fd; color: #6b21a8; }
+    .tag-type { background: var(--primary-light); color: var(--primary); }
+    .tag-page { background: var(--surface-alt); color: var(--text-muted); }
+
+    body.dark .tag-basic { background: #163322; color: #7ce2a5; }
+    body.dark .tag-intermediate { background: #362811; color: #f5c975; }
+    body.dark .tag-advanced { background: #2c1942; color: #d5a8ff; }
+
+    .q-number {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .confidence-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .conf-btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .conf-btn.active-sure {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .conf-btn.active-unsure {
+      background: var(--accent-light);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-btn {
+      font-family: inherit;
+      font-size: 0.97rem;
+      text-align: right;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--option-bg);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.55;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .match-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 10px;
+      align-items: center;
+      background: var(--option-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .match-row.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+    }
+
+    .match-row.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    .match-prompt {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .match-select {
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      width: 100%;
+    }
+
+    .match-submit {
+      margin-top: 10px;
+    }
+
+    .feedback-stack {
+      margin-top: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .feedback-stack.visible {
+      display: flex;
+    }
+
+    .feedback-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      line-height: 1.65;
+    }
+
+    .feedback-correct {
+      background: var(--success-bg);
+      border-right: 4px solid var(--success);
+      color: var(--success);
+    }
+
+    .feedback-benefit {
+      background: var(--accent-light);
+      border-right: 4px solid var(--accent);
+      color: var(--text);
+    }
+
+    .feedback-wrong {
+      background: var(--danger-bg);
+      border-right: 4px solid var(--danger);
+      color: var(--danger);
+    }
+
+    .feedback-answer {
+      background: var(--primary-light);
+      border-right: 4px solid var(--primary);
+      color: var(--text);
+    }
+
+    .source-toggle {
+      align-self: flex-start;
+      font-size: 0.84rem;
+      padding: 5px 11px;
+    }
+
+    .source-quote {
+      display: none;
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .source-quote.open {
+      display: block;
+    }
+
+    .focus-nav {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .focus-nav.visible {
+      display: flex;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1f2421;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 22px;
+      padding-bottom: 16px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 10px; }
+      .hero { padding: 18px 16px; }
+      .hero h1 { font-size: 1.22rem; }
+      .q-card { padding: 14px; }
+      .match-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-main">
+        <div class="hero-badge">أكاديمية مفسر لعلوم التفسير • المسار الثالث (أصول الفقه)</div>
+        <h1>اختبار مراجعة: شرح غاية السول إلى علم الأصول</h1>
+        <p>20 سؤالاً متدرجاً (اختيار من متعدد، صح/خطأ، ومطابقة) مع النص الأصلي، فوائد إضافية، وبيان موضع الخطأ (ص 73–88)</p>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn">الوضع الليلي</button>
+    </header>
+
+    <section class="controls-card" aria-label="أدوات التحكم">
+      <div class="controls-row">
+        <div class="tab-group" id="levelTabs">
+          <button type="button" class="btn active" data-level="all">الكل (20)</button>
+          <button type="button" class="btn" data-level="basic">الأساسيات (7)</button>
+          <button type="button" class="btn" data-level="intermediate">الفهم والمحترزات (7)</button>
+          <button type="button" class="btn" data-level="advanced">الخلافات الدقيقة (6)</button>
+        </div>
+
+        <div class="tab-group">
+          <button type="button" class="btn btn-accent active" id="modeQuizBtn">وضع الاختبار</button>
+          <button type="button" class="btn btn-accent" id="modeReviewBtn">وضع المراجعة</button>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="tab-group">
+          <button type="button" class="btn" id="layoutToggleBtn">وضع التركيز (سؤال بسؤال)</button>
+          <button type="button" class="btn" id="shuffleBtn">خلط الأسئلة والخيارات</button>
+          <button type="button" class="btn" id="resetBtn">إعادة الاختبار</button>
+          <button type="button" class="btn" id="mistakesOnlyBtn" style="display:none;">مراجعة الأخطاء فقط</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progressText">أجبت عن 0 من 20 سؤالاً</span>
+          <span id="scoreText">النتيجة: 0 / 0</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="summary-card" id="summaryCard" aria-live="polite">
+      <div class="summary-top">
+        <div>
+          <h2 style="font-size:1.2rem; margin-bottom:2px;">ملخص نتيجتك</h2>
+          <p id="summaryMessage" style="color:var(--text-muted); font-size:0.93rem;"></p>
+        </div>
+        <div class="score-big" id="summaryScore">0 / 20</div>
+      </div>
+      <div class="level-stats" id="levelStats"></div>
+      <div class="tab-group">
+        <button type="button" class="btn btn-primary" id="copyScoreBtn">نسخ بطاقة النتيجة للمشاركة</button>
+        <button type="button" class="btn" id="copyMistakesBtn" style="display:none;">نسخ ملخص الأخطاء للمراجعة</button>
+        <button type="button" class="btn" id="summaryMistakesBtn" style="display:none;">عرض الأخطاء فقط</button>
+        <button type="button" class="btn" id="summaryResetBtn">إعادة المحاولة</button>
+      </div>
+    </section>
+
+    <main class="questions-list" id="questionsContainer"></main>
+
+    <nav class="focus-nav" id="focusNav" aria-label="التنقل بين الأسئلة">
+      <button type="button" class="btn" id="prevQBtn">السابق</button>
+      <span id="focusCounter" style="font-weight:700; font-size:0.92rem;">1 / 20</span>
+      <button type="button" class="btn btn-primary" id="nextQBtn">التالي</button>
+    </nav>
+
+    <footer>
+      مادّة الاختبار مستخرجة من كتاب «شرح غاية السول إلى علم الأصول» لابن المبرد الحنبلي (ص 73–88). التقدم يُحفظ تلقائياً في متصفحك.
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        id: 1,
+        type: "mcq",
+        level: "basic",
+        levelLabel: "الأساسيات",
+        page: "ص 73–74",
+        question: "كيف قارن المؤلف في المقدمة بين «الحمد» و«الشكر»؟",
+        options: [
+          "الحمد أعمّ مطلقاً من الشكر في المورد والمتعلَّق.",
+          "بينهما عموم وخصوص من وجه؛ فالحمد أعمّ في المتعلَّق وأخصّ في المورد، والشكر بالعكس.",
+          "الشكر يكون باللسان فقط، أما الحمد فيكون باللسان والقلب والجوارح.",
+          "هما مترادفان تماماً في اللغة والاصطلاح."
+        ],
+        correct: 1,
+        explanation: "الحمد لا يكون إلا باللسان لكنه على النعمة وغيرها (الثناء على جميل الصفات)، أما الشكر فيكون باللسان والقلب والجوارح لكنه لا يكون إلا لمسدي النعمة؛ فبينهما عموم وخصوص من وجه.",
+        benefit: "ضبط الفرق بين المورد (الآلة) والمتعلَّق (السبب) مفتاح لفهم الفروق اللغوية في مقدمات كتب التفسير والأصول، ومنها تفسير القرطبي المحال عليه في الحاشية.",
+        wrongReasons: [
+          "الحمد ليس أعمّ مطلقاً؛ لأن الشكر أوسع منه من جهة المورد إذ يقع بالقلب والجوارح أيضاً.",
+          "",
+          "العكس هو الصحيح: الحمد يختص باللسان، أما الشكر فيعمّ اللسان والقلب والجوارح.",
+          "ليسا مترادفين لا لغةً ولا اصطلاحاً، بل يجتمعان في شكر المنعم باللسان وينفرد كل منهما بصورة."
+        ],
+        sourceQuote: "«الحمد لله: الثناء عليه بجميل صفاته، ولا يكون إلا باللسان، ومن ثم هو أخص من الشكر، إذ الشكر باللسان وغيره، ومن ثم صار أعم من الحمد، والحمد يكون لمسدي النعمة وغيره» (ص 73–74)."
+      },
+      {
+        id: 2,
+        type: "mcq",
+        level: "basic",
+        levelLabel: "الأساسيات",
+        page: "ص 74",
+        question: "ما الحكم اللغوي في إطلاق لفظ «الرب» بالألف واللام أو على غير الله تعالى؟",
+        options: [
+          "يُطلق بالألف واللام على كل مالك وسيد مطلقاً.",
+          "لا يُقال بالألف واللام إلا لله، وإذا أُطلق على غيره أُضيف (مثل: رب الدار).",
+          "لا يجوز إطلاقه على غير الله لا مضافاً ولا معرفاً.",
+          "يُطلق على المخلوقين بلفظ الجمع فقط دون الإفراد."
+        ],
+        correct: 1,
+        explanation: "نصّ المؤلف على أنه لا يُقال «الرب» بالألف واللام إلا لله عز وجل، وإذا أُطلق على غيره أُضيف كقولهم: ربّ الدار وربّ العبد.",
+        benefit: "تطبيق هذا الضابط يظهر في القرآن الكريم مثل قوله تعالى ﴿اذْكُرْنِي عِندَ رَبِّكَ﴾ و﴿فَيَسْقِي رَبَّهُ خَمْرًا﴾؛ حيث جاء مضافاً عند إطلاقه على المخلوق.",
+        wrongReasons: [
+          "التعريف بالألف واللام (الرب) خاص بالله تعالى عند أهل اللغة والتفسير ولا يُطلق على غيره معرفاً.",
+          "",
+          "يجوز إطلاقه على غير الله مقيداً بالإضافة، وقد استشهد المؤلف بقولهم «ربّ الدار» و«ربّ العبد».",
+          "الضابط متعلق بالتعريف والإضافة لا بالإفراد والجمع."
+        ],
+        sourceQuote: "«ربّ: نعت لله أو بدل منه، وهو السيد والمالك، وقد يُطلق على غير الله كربّ الدار وربّ العبد، ولا يُقال بالألف واللام إلا الله» (ص 74)."
+      },
+      {
+        id: 3,
+        type: "mcq",
+        level: "basic",
+        levelLabel: "الأساسيات",
+        page: "ص 79",
+        question: "على أيّ الكتب اعتمد ابن المبرد بشكل أساسي في اختصار كتابه «غاية السول»؟",
+        options: [
+          "مختصر ابن الحاجب وشرح العضد.",
+          "المستصفى للغزالي والمحصول للرازي.",
+          "أصول ابن مفلح وأصول ابن اللحام.",
+          "روضة الناظر لابن قدامة وشرح الطوفي."
+        ],
+        correct: 2,
+        explanation: "صرّح المؤلف بقوله: «عمدتي فيه على أصول ابن مفلح وابن اللحام»، وهما كتابا «المختصر في أصول الفقه» لكل منهما.",
+        benefit: "معرفة مدرسة المصنّف (الحنبلية) ومصادره تساعدك على فهم اختياراته وترجيحاته لاحقاً؛ فابن مفلح تلميذ ابن تيمية، وابن اللحام صاحب «القواعد والفوائد الأصولية».",
+        wrongReasons: [
+          "ابن الحاجب وشرح العضد من أمهات كتب طريقة المتكلمين، ولم يجعلهما المؤلف عمدته هنا.",
+          "الغزالي والرازي استأنس بهما المحقق في الحواشي للمقارنة، لكن عمدة المؤلف كانت على الحنابلة.",
+          "",
+          "مع أن ابن قدامة والطوفي من أعلام الحنابلة، إلا أن المؤلف نصّ تحديداً على ابن مفلح وابن اللحام."
+        ],
+        sourceQuote: "«اختصرته من عدة من كتب أصحابنا الأصولية، عمدتي فيه على أصول ابن مفلح وابن اللحام، حسب الإمكان» (ص 79)."
+      },
+      {
+        id: 4,
+        type: "mcq",
+        level: "basic",
+        levelLabel: "الأساسيات",
+        page: "ص 83",
+        question: "ما المعاني الأربعة التي يُطلق عليها لفظ «الأصل» في الاصطلاح؟",
+        options: [
+          "الدليل، الرجحان، القاعدة الكلية المستمرة، والمقيس عليه.",
+          "الكتاب، السنة، الإجماع، والقياس.",
+          "الواجب، المندوب، المباح، والمحرم.",
+          "اللغوي، الشرعي، العرفي، والعقلي."
+        ],
+        correct: 0,
+        explanation: "ذُكرت المعاني الأربعة في الحاشية: الدليل، والرجحان، والقاعدة الكلية المستمرة، والمقيس عليه في القياس.",
+        benefit: "في علم التفسير تُكثر استعمالات الأصوليين لمعنى «الرجحان» عند الترجيح بين الحقيقة والمجاز، و«الدليل» عند البحث عن مستند الحكم من الآية.",
+        wrongReasons: [
+          "",
+          "الكتاب والسنة والإجماع والقياس هي أنواع الأدلة الشرعية، وليست معاني كلمة «الأصل» نفسها.",
+          "هذه من أقسام الحكم التكليفي لا من معاني لفظ الأصل في الاصطلاح.",
+          "هذه أقسام للحقيقة أو الدلالة، ولا تنحصر فيها إطلاقات لفظ الأصل."
+        ],
+        sourceQuote: "«وأما الأصل في الاصطلاح فيُطلق على أربعة معان: الأول: الدليل... الثاني: الرجحان... الثالث: القاعدة الكلية المستمرة... الرابع: المقيس عليه» (ص 83، حاشية 4)."
+      },
+      {
+        id: 5,
+        type: "match",
+        level: "basic",
+        levelLabel: "الأساسيات",
+        page: "ص 83",
+        question: "اربط كل معنى اصطلاحي للفظ «الأصل» بالمثال الذي أورده الشارح:",
+        pairs: [
+          { prompt: "الدليل", answer: "الأصل في التيمم الكتاب" },
+          { prompt: "الرجحان", answer: "الأصل في الكلام الحقيقة" },
+          { prompt: "القاعدة الكلية المستمرة", answer: "إباحة الميتة للمضطر على خلاف الأصل" },
+          { prompt: "المقيس عليه", answer: "ما يقابل الفرع في القياس (كالخمر للنبيد)" }
+        ],
+        explanation: "لكل معنى من المعاني الأربعة مثال تطبيقي مشهور في كتب الأصول: الدليل (آية التيمم)، والرجحان (الحقيقة مقدمة على المجاز)، والقاعدة المستمرة (الأصل في الميتة التحريم)، والمقيس عليه (الأصل في القياس).",
+        benefit: "التمييز الفوري بين هذه المعاني الأربعة يمنع الخلط عند قراءة عبارات المفسّرين مثل «هذا خلاف الأصل»؛ فقد يقصدون خلاف الدليل أو خلاف الراجح أو خلاف القاعدة العامة.",
+        sourceQuote: "«الأول: الدليل، كقولهم: (الأصل في التيمم الكتاب)... الثاني: الرجحان، كقولهم: (الأصل في الكلام الحقيقة)... الثالث: القاعدة الكلية المستمرة، كقولهم: (إباحة الميتة للمضطر على خلاف الأصل)... الرابع: المقيس عليه، وهو ما يقابل الفرع في القياس» (ص 83)."
+      },
+      {
+        id: 6,
+        type: "mcq",
+        level: "basic",
+        levelLabel: "الأساسيات",
+        page: "ص 87",
+        question: "ما المقصود بـ «الفقيه» حقيقةً عند الأصوليين كما قرّر المؤلف؟",
+        options: [
+          "كل من حفظ متناً فقهياً في مذهب من المذاهب.",
+          "من عرف جملة غالبة (أو كثيرة) من الأحكام الشرعية الفرعية عن أدلتها بالاستدلال.",
+          "من أفتى الناس في المسائل اليومية ولو بالتقليد.",
+          "من أحاط بجميع الأحكام الشرعية من غير استثناء مسألة واحدة."
+        ],
+        correct: 1,
+        explanation: "حقيقة الفقيه من عرف جملة غالبة من الأحكام الشرعية الفرعية عن أدلتها بالاستدلال، وفي «المسودة»: من له أهلية تامة يعرف الحكم بها إذا شاء.",
+        benefit: "تعريف «المسودة» لآل تيمية (الأهلية التامة والملكة) يُبرز أن الفقه مَلَكة استنباطية لا مجرد حفظ نصوص متناثرة، وهو ما ينطبق تماماً على مَلَكة المفسر.",
+        wrongReasons: [
+          "مجرد حفظ المتون دون معرفة الأدلة والاستدلال يدخل في التقليد لا في حقيقة الفقه الأصولي.",
+          "",
+          "الإفتاء بالتقليد لا يجعل صاحبه فقيهاً بالمعنى الأصولي ما لم يكن من أهل الاستدلال.",
+          "لم يشترط الأصوليون الإحاطة بجميع الأحكام لتعذر ذلك، بل اكتفوا بـ«جملة غالبة» أو «كثيرة»."
+        ],
+        sourceQuote: "«والفقيه، أعني: حقيقة الفقيه الذي يسمى فقيهاً مَن عرف جملةً غالبة منها، أي: من الأحكام الشرعية الفرعية المتقدم ذكرها عن أدلتها بالاستدلال» (ص 87)."
+      },
+      {
+        id: 7,
+        type: "tf",
+        level: "basic",
+        levelLabel: "الأساسيات",
+        page: "ص 84–85",
+        question: "صح أم خطأ: يشترط في مفهوم «الفقه» لغةً أن يكون الفهم حاصلاً بسرعة، فلا يُقال لمن فهم الشيء بعد طول تأمل إنه فَقِهَه.",
+        options: [
+          "صحيح؛ لأن الفقه لغةً هو سرعة الفهم خاصة.",
+          "خطأ؛ فالفقه لغةً هو الفهم والعلم مطلقاً ولو فهمه في مدة متطاولة."
+        ],
+        correct: 1,
+        explanation: "المؤلف نصّ على أن الفقه في اللغة هو الفهم والعلم مطلقاً «ولو فهمه في مدة متطاولة، ومن ثم لم يحتج إلى قيد السرعة، إذ يقال لمن فهم الشيء فَقِهَهُ ولو بعد حين».",
+        benefit: "نفي قيد السرعة مهم في طلب العلم؛ فمن تأمّل آيةً أو مسألة أصولية طويلاً حتى استوعبها فهو فقيه بها لغةً وشرعاً، والعبرة بإصابة المعنى لا بالعجلة.",
+        wrongReasons: [
+          "قيد السرعة ذكره ابن عقيل في الواضح، لكن المؤلف ردّ ذلك وبيّن أن الفهم يحصل ولو بعد مدة متطاولة.",
+          ""
+        ],
+        sourceQuote: "«وهو — أعني الفهم —: إدراك معنى الكلام، قاله الأكثر، ولو فهمه في مدة متطاولة، ومن ثم لم يحتج إلى قيد السرعة، إذ يقال لمن فهم الشيء فقهه ولو بعد حين» (ص 84–85)."
+      },
+      {
+        id: 8,
+        type: "mcq",
+        level: "intermediate",
+        levelLabel: "الفهم والمحترزات",
+        page: "ص 85",
+        question: "لماذا اختار المؤلف لفظ «معرفة» بدل «علم» في تعريف الفقه شرعاً؟",
+        options: [
+          "لأن المعرفة أعمّ من العلم وتشمل اليقين والظن معاً.",
+          "لأن المعرفة تستدعي جهلاً قبلها كحال علم الآدمي، بخلاف العلم الذي يوصف به الله ولا يسبقه جهل.",
+          "لأن لفظ «العلم» خاص بأصول الدين فقط عند الحنابلة.",
+          "لأن الفقه لا يُسمّى علماً في اللغة أصلاً."
+        ],
+        correct: 1,
+        explanation: "علّل المؤلف ذلك بقوله: «لأن علم الآدمي عن جهل، والمعرفة تستدعي جهلاً قبلها، والعلم لا يستدعي جهلاً، ولهذا يوصف الله بأنه عالم، ولا يوصف بأنه عارف».",
+        benefit: "هذه اللفتة العقدية واللغوية مهمّة جداً في التفسير عند التعامل مع أسماء الله وصفاته؛ فلا يُطلق على الله «العارف» لأن المعرفة مسبوقة بجهل واكتساب.",
+        wrongReasons: [
+          "لم يعلل المؤلف اختياره بالعموم والظن هنا، بل علّله بمسألة سبق الجهل في حق الآدمي.",
+          "",
+          "لفظ «العلم» استُعمل في تعريف أصول الفقه نفسه (ص 81)، فليس مقصوراً على أصول الدين.",
+          "في اللغة يُفسَّر الفقه بالفهم والعلم معاً كما نقله المؤلف عن القاضي أبي يعلى."
+        ],
+        sourceQuote: "«وإنما قلنا: معرفة، ولم نقل: العلم، كما قال غيرنا؛ لأن علم الآدمي عن جهل، والمعرفة تستدعي جهلاً قبلها، والعلم لا يستدعي جهلاً، ولهذا يوصف الله بأنه عالم، ولا يوصف بأنه عارف» (ص 85)."
+      },
+      {
+        id: 9,
+        type: "mcq",
+        level: "intermediate",
+        levelLabel: "الفهم والمحترزات",
+        page: "ص 82",
+        question: "في تعريف أصول الفقه لقباً: «العلم بالقواعد التي يتوصل بها إلى استنباط الأحكام الشرعية الفرعية عن أدلتها التفصيلية»، ماذا أخرج قيد «الفرعية»؟",
+        options: [
+          "القواعد العقلية كعلم الحساب والهندسة.",
+          "الأحكام التي هي من جنس الأصول كأصول الدين.",
+          "قواعد البناء والصنائع والهيئات.",
+          "علم المقلِّد الذي يحفظ الحكم دون دليل."
+        ],
+        correct: 1,
+        explanation: "قوله «الفرعية» يحترز به عن الأحكام الأصلية الاعتقادية التي هي من جنس الأصول كأصول الدين ونحوها.",
+        benefit: "التمييز بين «الأحكام الأصلية» (العقائد) و«الأحكام الفرعية» (العملية) يفسّر لماذا ينصبّ جهد الأصولي والفقيه على آيات الأحكام العملية في المقام الأول.",
+        wrongReasons: [
+          "القواعد العقلية كالحساب والهندسة خرجت بقيد «الشرعية» لا بقيد «الفرعية».",
+          "",
+          "قواعد البناء والصنائع خرجت بقوله «الموصلة إلى استنباط الأحكام».",
+          "علم المقلّد يخرج بقوله «عن أدلتها التفصيلية» في تعريف الفقه، لا بقيد الفرعية هنا."
+        ],
+        sourceQuote: "«وبالفرعية: عن الأحكام التي هي من جنس الأصول، كأصول الدين ونحو ذلك» (ص 82)."
+      },
+      {
+        id: 10,
+        type: "mcq",
+        level: "intermediate",
+        levelLabel: "الفهم والمحترزات",
+        page: "ص 81–82، 85",
+        question: "ما الذي خرج بقيد «الشرعية» في تعريفي أصول الفقه والفقه؟",
+        options: [
+          "القواعد والأحكام العقلية (كالحساب والهندسة والطب) والاصطلاحية.",
+          "الأحكام المأخوذة من القياس والاستحسان.",
+          "مسائل المعاملات دون العبادات.",
+          "أقوال الصحابة والتابعين."
+        ],
+        correct: 0,
+        explanation: "الشرعية هي ما تتوقف معرفتها على الشرع (الكتاب والسنة)، فخرجت بذلك القواعد والعلوم العقلية كالحساب والهندسة والطب والاصطلاحية.",
+        benefit: "فهم قيد «الشرعية» يوضّح أن مرجعية التحسين والتقبيح والأحكام في الفقه هي الوحي لا مجرد العقل أو العرف الاصطلاحي المجرد.",
+        wrongReasons: [
+          "",
+          "الأحكام المستنبطة من القياس متوقفة في أصلها على الشرع فهي شرعية لا خارجة عنه.",
+          "المعاملات والعبادات كلاهما داخلان في الأحكام الشرعية الفرعية.",
+          "أقوال الصحابة ليست علومًا عقلية خارجة، بل يُبحث في حجيتها داخل أصول الفقه."
+        ],
+        sourceQuote: "«وبالشرعية — وهي ما تتوقف معرفتها على الشرع —: عن العقلية كالحساب والهندسة والطب ونحو ذلك» (ص 85)."
+      },
+      {
+        id: 11,
+        type: "mcq",
+        level: "intermediate",
+        levelLabel: "الفهم والمحترزات",
+        page: "ص 85",
+        question: "ماذا أخرج المؤلف بقوله «الأحكام» في تعريف الفقه شرعاً؟",
+        options: [
+          "الذوات (حقائق الأشياء كالأجسام) والأفعال والصفات (كالقيام والبياض).",
+          "الأدلة الإجمالية كالإجماع وخبر الواحد.",
+          "أصول الفقه وأصول الدين.",
+          "مسائل المواريث والفرائض."
+        ],
+        correct: 0,
+        explanation: "قال المؤلف: «واحترزنا بالأحكام عن الذوات — التي هي حقائق الأشياء كالأجسام — وعن الأفعال والصفات كالقيام والبياض ونحو ذلك».",
+        benefit: "الفقه لا يدرس طبيعة الأشياء المادية أو صفاتها الفيزيائية، وإنما يدرس «الحكم الشرعي» المتعلق بأفعال المكلفين تجاهها (الوجوب، التحريم، الصحة...).",
+        wrongReasons: [
+          "",
+          "الأحكام الحاصلة عن الأدلة الإجمالية خرجت بقيد «التفصيلية» لا بقيد «الأحكام».",
+          "أصول الفقه وأصول الدين خرجتا بقيد «الفرعية».",
+          "مسائل المواريث من صميم الأحكام الشرعية الفرعية الداخلة في الفقه."
+        ],
+        sourceQuote: "«واحترزنا بالأحكام عن الذوات — التي هي حقائق الأشياء كالأجسام — وعن الأفعال والصفات كالقيام والبياض ونحو ذلك» (ص 85)."
+      },
+      {
+        id: 12,
+        type: "mcq",
+        level: "intermediate",
+        levelLabel: "الفهم والمحترزات",
+        page: "ص 86",
+        question: "كيف خرج «علم المقلِّد» من تعريف الفقه حتى لو حفظ الدليل مع الحكم؟",
+        options: [
+          "بقولنا «الشرعية»؛ لأن المقلّد لا يأخذ من الشرع مباشرة.",
+          "بقولنا «عن أدلتها التفصيلية» و«بالاستدلال»؛ لأن علمه ليس عن استدلال ونظر.",
+          "بقولنا «جملة غالبة»؛ لأن المقلّد يحفظ مسائل قليلة.",
+          "بقولنا «الأحكام»؛ لأن المقلّد لا يعرف حقيقة الحكم."
+        ],
+        correct: 1,
+        explanation: "المقلّد وإن حفظ الدليل كما يحفظ الحكم فليس من أهل الاستدلال، كما أن علمه بالأحكام ليس عن أدلتها التفصيلية.",
+        benefit: "هذا القيد يفرّق بين «ناقل الفتوى» الذي يحفظ الدليل تقليداً، وبين «الفقيه المجتهد» الذي يفهم وجه الدلالة من النص ويعرف المعارض والمخصص.",
+        wrongReasons: [
+          "ما يأخذه المقلّد هي أحكام شرعية فعلاً، فلا يخرج بقيد «الشرعية».",
+          "",
+          "قيد «جملة غالبة» يأتي في تعريف «الفقيه» لا في حدّ «الفقه» نفسه.",
+          "المقلّد قد يعرف الحكم ذاته (كالوجوب أو التحريم) لكن يفتقد طريق الاستدلال عليه."
+        ],
+        sourceQuote: "«واحترزنا بقولنا: بالاستدلال عن علم المقلد، إذ ليس هو بالاستدلال... خرج المقلد بما قبل هذا بقولنا: عن أدلتها، إذ علمه بها ليس عن أدلتها التفصيلية» (ص 86)."
+      },
+      {
+        id: 13,
+        type: "mcq",
+        level: "intermediate",
+        levelLabel: "الفهم والمحترزات",
+        page: "ص 86",
+        question: "لماذا يخرج علم الله تعالى وعلم الملائكة والأنبياء من تعريف الفقه بقولنا «عن أدلتها» و«بالاستدلال»؟",
+        options: [
+          "لأن علمهم بالأحكام فرعي لا أصلي.",
+          "لأن الله متعالٍ عن حصول العلم بالأمارات، والملائكة والأنبياء يعلمونها بإعلام الله لا عن استدلال.",
+          "لأن الفقه خاص بأهل الأرض من الفقهاء المتأخرين.",
+          "لأن الأدلة التفصيلية لا تدل على الأحكام القطعية."
+        ],
+        correct: 1,
+        explanation: "المراد بالأدلة الأمارات المعرِّفة، والله متعالٍ عن ذلك، والملائكة والأنبياء يعلمونها بإعلام الله لهم لا عن طريق الاستدلال.",
+        benefit: "معرفة أن الاستدلال سمة بشرية كسبية تعين المفسر على إدراك أن فهمه للنص اجتهادي خاضع لقواعد اللغة والأصول، بخلاف الوحي المعصوم.",
+        wrongReasons: [
+          "الفرعي داخل في الفقه أصلاً، فلا يكون سبباً في الخروج منه.",
+          "",
+          "ليست العلة هي الزمان أو المكان، بل طريقة حصول العلم (الوحي والإعلام مقابل الاستدلال بالأمارات).",
+          "الأدلة التفصيلية قد تفيد القطع أو الظن، ولا علاقة لذلك بإخراج علم الله والملائكة."
+        ],
+        sourceQuote: "«وخرج بقولنا: (عن أدلتها) علم الله عز وجل؛ إذ المراد بالأدلة الأمارات المعرفة، والله تعالى متعال عن حصول العلم كذلك، وخرج به أيضاً علم الملائكة والأنبياء، إذ هم يعلمونها بأدلتها بإعلام الله لهم» (ص 86)."
+      },
+      {
+        id: 14,
+        type: "match",
+        level: "intermediate",
+        levelLabel: "الفهم والمحترزات",
+        page: "ص 85–86",
+        question: "اربط كل قيد في تعريف الفقه بما احترز عنه وأخرجه من التعريف:",
+        pairs: [
+          { prompt: "الأحكام", answer: "الذوات والأفعال والصفات (كالأجسام والبياض)" },
+          { prompt: "الشرعية", answer: "العلوم العقلية كالحساب والهندسة والطب" },
+          { prompt: "الفرعية", answer: "أصول الفقه وأصول الدين" },
+          { prompt: "التفصيلية", answer: "الأدلة الإجمالية ككون الإجماع والقياس حجة" }
+        ],
+        explanation: "كل كلمة في الحدّ الأصولي مقصودة لإخراج غير المراد: «الأحكام» تخرج الذوات، «الشرعية» تخرج العقليات، «الفرعية» تخرج الأصول، و«التفصيلية» تخرج قواعد أصول الفقه الإجمالية.",
+        benefit: "إتقان طريقة «المحترزات» في الحدود الأصولية يدربك على الدقة المتناهية عند قراءة شروح التفسير وكتب المصطلح.",
+        sourceQuote: "«واحترزنا بالأحكام عن الذوات... وبالشرعية... عن العقلية... وبالفرعية عن الأصولية... واحترزنا بقولنا: (التفصيلية) من الأحكام الحاصلة عن أدلة إجمالية كأصول الفقه» (ص 85–86)."
+      },
+      {
+        id: 15,
+        type: "mcq",
+        level: "advanced",
+        levelLabel: "الخلافات الدقيقة",
+        page: "ص 75",
+        question: "بماذا ضعّف ابن القيم قول من فسّر «صلى الله عليه» بأنها بمعنى «الرحمة»؟",
+        options: [
+          "بأن الصلاة في اللغة بمعنى الدعاء فقط ولا تأتي بمعنى الرحمة.",
+          "بمغايرة الله بينهما بالواو في ﴿صَلَوَاتٌ مِّن رَّبِّهِمْ وَرَحْمَةٌ﴾، وبأن الصلاة تتعدى بـ«على» بخلاف الرحمة.",
+          "بأن صلاة الله بمعنى الاستغفار وصلاة الملائكة بمعنى العطف.",
+          "بأن الإجماع منعقد على أنها تعني الثناء فقط."
+        ],
+        correct: 1,
+        explanation: "ذكر وجهين: المغايرة بالواو في آية البقرة (157)، وأن الصلاة تتعدى بـ«على» فيقال صلّى الله عليك ولا يقال رَحِم الله عليك. واستحسن المؤلف قول السهيلي إنها بمعنى الحنوّ والعطف.",
+        benefit: "الاستدلال بقاعدة «العطف يقتضي المغايرة» وبـ«حروف التعدية» من أدق أدوات المفسّرين لنفي الترادف التام بين ألفاظ القرآن الكريم، كما فعل ابن القيم في «جلاء الأفهام».",
+        wrongReasons: [
+          "لم ينفِ ابن القيم المعنى بمجرد حصر اللغة في الدعاء، بل قدّم دليلين تركيبيين من القرآن والاستعمال النحوي.",
+          "",
+          "العكس في قول السهيلي: صلاة الملائكة بمعنى الاستغفار، وصلاة العبد بمعنى الدعاء.",
+          "ليس في المسألة إجماع على ذلك؛ فقد نقل المؤلف قول الجماعة بالرحمة وقول السهيلي بالحنوّ والعطف."
+        ],
+        sourceQuote: "«وضعّفه ابن القيم من وجهين: أحدهما: أن الله عز وجل غاير بين الصلاة والرحمة بالواو، بقوله ﴿أُولَٰئِكَ عَلَيْهِمْ صَلَوَاتٌ مِّن رَّبِّهِمْ وَرَحْمَةٌ﴾. الثاني: أن الصلاة تتعدى بعلى، فيقال صلى الله عليك، ولا يقال رحم الله عليك» (ص 75)."
+      },
+      {
+        id: 16,
+        type: "mcq",
+        level: "advanced",
+        levelLabel: "الخلافات الدقيقة",
+        page: "ص 76–77",
+        question: "ما العلاقة بين «النبي» و«الرسول» كما قرّرها المؤلف؟",
+        options: [
+          "كل نبي رسول، ولا عكس.",
+          "كل رسول نبي، ولا عكس؛ لأن النبي قد لا يُرسَل والرسول مَن أُرسل ليبلّغ عن الله.",
+          "هما بمعنى واحد ولا فرق بينهما إلا في الاشتقاق اللفظي.",
+          "الرسول من جاء بشرع جديد، والنبي من نُبّئ في المنام فقط."
+        ],
+        correct: 1,
+        explanation: "النبي مأخوذ من النبأ أو النَّبْوة (الارتفاع)، وقد لا يُرسل، أما الرسول فهو كل من أُرسل من الأنبياء ليبلّغ عن الله؛ ومن ثمّ كل رسول نبي ولا عكس.",
+        benefit: "القاعدة المنطقية «كل رسول نبي ولا عكس» تعني أن الرسول أخصّ والنبوة أعمّ، وهو المشهور عند أهل العلم ويفسّر الجمع بينهما أحياناً في القرآن كقوله ﴿مِن رَّسُولٍ وَلَا نَبِيٍّ﴾.",
+        wrongReasons: [
+          "هذا عكس الصواب؛ فالنبي أعمّ من الرسول لأنه قد لا يُرسل.",
+          "",
+          "المؤلف نصّ على الفرق المعنوي بينهما في الإرسال وعدمه، لا مجرد اختلاف اشتقاق.",
+          "هذا تعريف مشهور في بعض الكتب المتأخرة، لكن المؤلف هنا ضبط الفرق بـ«الإرسال للتبليغ عن الله»."
+        ],
+        sourceQuote: "«وقد لا يُرسَل النبي، ومن ثمّ كلّ رسول نبي ولا عكس... المرسلين: جمع مُرسَل، وهو: كلّ مَن أُرسل من الأنبياء إلى أحد يبلّغه عن الله عز وجل» (ص 77)."
+      },
+      {
+        id: 17,
+        type: "mcq",
+        level: "advanced",
+        levelLabel: "الخلافات الدقيقة",
+        page: "ص 77–78",
+        question: "ما الأقوال التي ذكرها المؤلف في المقصود بـ «آل النبي ﷺ»؟",
+        options: [
+          "أهله فقط دون أي قول آخر.",
+          "أهله (وفيهم أقوال)، أو كل من تبعه على دينه (وهو اختيار النووي)، أو من حُرمت عليهم الصدقة.",
+          "الصحابة الذين هاجروا معه إلى المدينة خاصة.",
+          "أزواجه أمهات المؤمنين وبناته حصراً."
+        ],
+        correct: 1,
+        explanation: "ذكر المؤلف ثلاثة أقوال: أهله (واختلف فيهم)، وقيل كل من تبعه على دينه (اختاره النووي)، وقيل من حرمت عليهم الصدقة (وهم بنو هاشم وبنو المطلب على قول).",
+        benefit: "معرفة تعدد السياقات في لفظ «الآل» تعين في فهم نصوص الدعاء والصلاة على النبي ﷺ مقابل نصوص الزكاة والصدقة؛ إذ يترجح في الدعاء العموم وفي الزكاة من حُرمت عليهم الصدقة.",
+        wrongReasons: [
+          "ذكر المؤلف أكثر من قول في المقصود بالآل ولم يقصره على قول واحد.",
+          "",
+          "لم يرد حصر الآل في المهاجرين خاصة ضمن الأقوال المنقولة.",
+          "كون الآل هم الأزواج فقط هو أحد الأقوال الفرعية في تفسير «أهل البيت» لا كل ما ذكره المؤلف في الآل."
+        ],
+        sourceQuote: "«وعلى آله: جار ومجرور، وهم: أهله. وقيل: كل مَن تبعه على دينه، وقيل: مَن حرمت عليهم الصدقة» (ص 77–78)."
+      },
+      {
+        id: 18,
+        type: "mcq",
+        level: "advanced",
+        levelLabel: "الخلافات الدقيقة",
+        page: "ص 78",
+        question: "ما الأقوال الثلاثة المذكورة في المتن حول تعريف «الصحابي»؟",
+        options: [
+          "كل من اجتمع به ولو ساعة مع إسلامه، أو من صحبه مدة عُرفاً، أو من صحبه سنتين وغزا معه غزوتين.",
+          "من أسلم قبل فتح مكة فقط، أو من شهد بدراً، أو من روى عنه حديثاً.",
+          "كل من سكن المدينة في حياته ﷺ، أو من بايعه تحت الشجرة، أو من جاوره عاماً.",
+          "من التقى به بعد البعثة مسلماً أو كافراً، أو من آمن به في مكة."
+        ],
+        correct: 0,
+        explanation: "قال المؤلف: «كل من اجتمع به ولو ساعة مع إسلامه، وقيل: من صحبه مدةً عُرفاً، وقيل: من صحبه سنتين وغزا معه غزوتين».",
+        benefit: "الأول هو تعريف المحدثين، أما القولان الآخران فهما من قول بعض الأصوليين (مثل اشتراط سعيد بن المسيب سنة أو سنتين وغزوة أو غزوتين)، ومعرفة ذلك مهمّة عند بحث حجية قول الصحابي.",
+        wrongReasons: [
+          "",
+          "الفتح وبدر والرواية ليست هي القيود الثلاثة المذكورة في متن غاية السول.",
+          "سكنى المدينة وبيعة الرضوان ليست مذكورة في هذا التعريف هنا.",
+          "الإسلام شرط أساسي في الصحبة، فلا يدخل الكافر بالاتفاق."
+        ],
+        sourceQuote: "«وصحبه: معطوف على المجرور، وهم: كل من اجتمع به ولو ساعة مع إسلامه، وقيل: من صحبه مدةً عُرفاً، وقيل: من صحبه سنتين، وغزا معه غزوتين» (ص 78)."
+      },
+      {
+        id: 19,
+        type: "mcq",
+        level: "advanced",
+        levelLabel: "الخلافات الدقيقة",
+        page: "ص 87–88",
+        question: "ما حكم تعلّم أصول الفقه، وما الخلاف في أيهما مقدّم في المعرفة: الأصول أم الفروع؟",
+        options: [
+          "فرض عين على كل مسلم، ومعرفة الأصول مقدمة اتفاقاً.",
+          "فرض كفاية (ويتعيّن للاجتهاد)، وقيل الفروع مقدمة وجوباً أو ندباً، وقيل الأصول مقدمة لأن الفروع تنشأ عنها.",
+          "مستحب فقط، ومعرفة الفروع مقدمة وجوباً بالاتفاق.",
+          "فرض كفاية، ولا يصح تعلّم الفروع إلا بعد إتقان الأصول عند الجميع."
+        ],
+        correct: 1,
+        explanation: "تعلّمه فرض كفاية على المذهب ويتعيّن على من أراد الاجتهاد (كما قال ابن تيمية). وفي التقديم: قول القاضي وغيره بتقديم الفروع، وقول ابن البنا وابن عقيل بتقديم الأصول.",
+        benefit: "الجمع العملي بين القولين لطالب العلم اليوم: يبدأ بقدرٍ ضروري من الفروع (العبادات والمعاملات) لتصحيح عمله، ثم يدرس الأصول ليضبط الاستدلال والفهم المتقدّم للنصوص.",
+        wrongReasons: [
+          "ليس فرض عين على كل مسلم، وإنما يتعيّن على من أراد بلوغ رتبة الاجتهاد.",
+          "",
+          "أصول الفقه من فروض الكفايات التي يأثم الجميع بتركها ولا يقتصر حكمها على الاستحباب.",
+          "ليس ذلك محل اتفاق؛ فقد ذهب القاضي أبو يعلى وغيره إلى أن معرفة الفروع مقدمة على علم الأصول."
+        ],
+        sourceQuote: "«وأصول الفقه، أعني: تعلّمها فرض كفاية يُثاب على فعله... وقيل: فرض عين... والمراد: لمن أراد الاجتهاد... ومعرفة الفروع... مقدّمة وجوباً — وقيل: ندباً — على علم الأصول، قاله القاضي وغيره... وقيل: الأصول مقدمة على الفروع» (ص 87–88)."
+      },
+      {
+        id: 20,
+        type: "tf",
+        level: "advanced",
+        levelLabel: "الخلافات الدقيقة",
+        page: "ص 81",
+        question: "صح أم خطأ: المشهور عند الأصوليين أن يبدأوا بتعريف «أصول الفقه» باعتباره لقباً مركباً أولاً، ثم يعرفوا مفرداته (الأصل، والفقه) ثانياً.",
+        options: [
+          "صحيح؛ هذا هو الترتيب المشهور عند جميع الأصوليين.",
+          "خطأ؛ المشهور أن يُبدأ بتعريف كل من مفرداته تفصيلاً أولاً، لكن المؤلف عكس ذلك."
+        ],
+        correct: 1,
+        explanation: "أشار المحقق في الحاشية (ص 81) إلى أن المشهور عند الأصوليين أن يبدأوا بتعريف المفردات أولاً لأن معرفة المركب تتوقف على معرفة أجزائه، لكن المؤلف قدّم تعريفه مركباً لقبياً تبعاً لابن الحاجب والطوفي وابن اللحام.",
+        benefit: "الانتباه لاختيارات المؤلف الترتيبية (المخالفة للمشهور) يكشف لك عن المدرسة المنهجية التي يتبعها الشارح في عرض المسائل.",
+        wrongReasons: [
+          "المشهور عند الجمهور تقديم المفردات (الأصل ثم الفقه ثم اللقب)، والمؤلف خالف المشهور هنا.",
+          ""
+        ],
+        sourceQuote: "«بدأ المؤلف بتعريف أصول الفقه مركباً، والمشهور أن يبدأ بتعريف كل من مفرداته تفصيلاً؛ لأن معرفة المركب تتوقف على معرفة كل جزء من أجزائه على حدته. واختار المؤلف تعريف ابن الحاجب والطوفي وابن اللحام» (ص 81، حاشية 2)."
+      }
+    ];
+
+    const LETTERS = ["أ", "ب", "ج", "د"];
+    const STORAGE_KEY = "ghayat_alsul_quiz_v2";
+
+    const state = {
+      level: "all",
+      mode: "quiz",
+      layout: "focus", // "list" | "focus"
+      focusIdx: 0,
+      mistakesOnly: false,
+      dark: false,
+      order: QUESTIONS.map(q => q.id),
+      optionMaps: {},
+      matchOptionMaps: {}, // { [qid]: [0,1,2,3] shuffled }
+      answers: {},    // { [qid]: originalOptionIndex OR { pairs: [...], isCorrect: bool } }
+      confidence: {}, // { [qid]: "sure" | "unsure" }
+      openSources: {} // { [qid]: true }
+    };
+
+    const el = {
+      themeBtn: document.getElementById("themeBtn"),
+      levelTabs: document.getElementById("levelTabs"),
+      modeQuizBtn: document.getElementById("modeQuizBtn"),
+      modeReviewBtn: document.getElementById("modeReviewBtn"),
+      layoutToggleBtn: document.getElementById("layoutToggleBtn"),
+      shuffleBtn: document.getElementById("shuffleBtn"),
+      resetBtn: document.getElementById("resetBtn"),
+      mistakesOnlyBtn: document.getElementById("mistakesOnlyBtn"),
+      progressText: document.getElementById("progressText"),
+      scoreText: document.getElementById("scoreText"),
+      progressFill: document.getElementById("progressFill"),
+      summaryCard: document.getElementById("summaryCard"),
+      summaryScore: document.getElementById("summaryScore"),
+      summaryMessage: document.getElementById("summaryMessage"),
+      levelStats: document.getElementById("levelStats"),
+      copyScoreBtn: document.getElementById("copyScoreBtn"),
+      copyMistakesBtn: document.getElementById("copyMistakesBtn"),
+      summaryResetBtn: document.getElementById("summaryResetBtn"),
+      summaryMistakesBtn: document.getElementById("summaryMistakesBtn"),
+      questionsContainer: document.getElementById("questionsContainer"),
+      focusNav: document.getElementById("focusNav"),
+      prevQBtn: document.getElementById("prevQBtn"),
+      nextQBtn: document.getElementById("nextQBtn"),
+      focusCounter: document.getElementById("focusCounter"),
+      toast: document.getElementById("toast")
+    };
+
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.toast.classList.remove("show"), 2400);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          dark: state.dark,
+          answers: state.answers,
+          confidence: state.confidence,
+          order: state.order,
+          optionMaps: state.optionMaps,
+          matchOptionMaps: state.matchOptionMaps
+        }));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (typeof parsed.dark === "boolean") state.dark = parsed.dark;
+        if (parsed.answers && typeof parsed.answers === "object") state.answers = parsed.answers;
+        if (parsed.confidence && typeof parsed.confidence === "object") state.confidence = parsed.confidence;
+        if (Array.isArray(parsed.order) && parsed.order.length === QUESTIONS.length) state.order = parsed.order;
+        if (parsed.optionMaps && typeof parsed.optionMaps === "object") state.optionMaps = parsed.optionMaps;
+        if (parsed.matchOptionMaps && typeof parsed.matchOptionMaps === "object") state.matchOptionMaps = parsed.matchOptionMaps;
+      } catch (e) {}
+    }
+
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function ensureOptionMaps(forceReshuffle = false) {
+      QUESTIONS.forEach(q => {
+        if (q.type === "mcq") {
+          if (forceReshuffle || !state.optionMaps[q.id] || state.optionMaps[q.id].length !== q.options.length) {
+            state.optionMaps[q.id] = shuffleArray(q.options.map((_, i) => i));
+          }
+        } else if (q.type === "match") {
+          if (forceReshuffle || !state.matchOptionMaps[q.id] || state.matchOptionMaps[q.id].length !== q.pairs.length) {
+            state.matchOptionMaps[q.id] = shuffleArray(q.pairs.map(p => p.answer));
+          }
+        }
+      });
+    }
+
+    function applyTheme() {
+      document.body.classList.toggle("dark", state.dark);
+      el.themeBtn.textContent = state.dark ? "الوضع النهاري" : "الوضع الليلي";
+    }
+
+    function getOptionOrder(q) {
+      if (q.type === "match") return null;
+      if (state.optionMaps[q.id] && state.optionMaps[q.id].length === q.options.length) {
+        return state.optionMaps[q.id];
+      }
+      return q.options.map((_, i) => i);
+    }
+
+    function isQuestionAnswered(q) {
+      return state.answers[q.id] !== undefined;
+    }
+
+    function isQuestionCorrect(q) {
+      const ans = state.answers[q.id];
+      if (ans === undefined) return false;
+      if (q.type === "match") return Boolean(ans.isCorrect);
+      return ans === q.correct;
+    }
+
+    function getFilteredQuestions() {
+      const byId = new Map(QUESTIONS.map(q => [q.id, q]));
+      return state.order
+        .map(id => byId.get(id))
+        .filter(q => {
+          if (!q) return false;
+          if (state.level !== "all" && q.level !== state.level) return false;
+          if (state.mistakesOnly) {
+            return isQuestionAnswered(q) && !isQuestionCorrect(q);
+          }
+          return true;
+        });
+    }
+
+    function computeStats() {
+      const visible = QUESTIONS.filter(q => state.level === "all" || q.level === state.level);
+      let answered = 0;
+      let correct = 0;
+      let mistakes = 0;
+      let unsureCorrect = 0;
+
+      visible.forEach(q => {
+        if (isQuestionAnswered(q)) {
+          answered++;
+          if (isQuestionCorrect(q)) {
+            correct++;
+            if (state.confidence[q.id] === "unsure") unsureCorrect++;
+          } else {
+            mistakes++;
+          }
+        }
+      });
+
+      return { total: visible.length, answered, correct, mistakes, unsureCorrect };
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("تعذر النسخ التلقائي");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function updateProgressAndSummary() {
+      const stats = computeStats();
+      el.progressText.textContent = `أجبت عن ${stats.answered} من ${stats.total} سؤالاً`;
+      el.scoreText.textContent = `النتيجة: ${stats.correct} / ${stats.answered}`;
+      const pct = stats.total > 0 ? Math.round((stats.answered / stats.total) * 100) : 0;
+      el.progressFill.style.width = `${pct}%`;
+
+      el.mistakesOnlyBtn.style.display = stats.mistakes > 0 && state.mode === "quiz" ? "inline-flex" : "none";
+      el.mistakesOnlyBtn.classList.toggle("active", state.mistakesOnly);
+
+      if (state.mode === "quiz" && stats.total > 0 && stats.answered === stats.total) {
+        el.summaryCard.classList.add("visible");
+        el.summaryScore.textContent = `${stats.correct} / ${stats.total}`;
+        const scorePct = Math.round((stats.correct / stats.total) * 100);
+        let msg = `نسبة إتقانك ${scorePct}%`;
+        if (scorePct >= 85) msg += " — استيعاب ممتاز للصفحات!";
+        else if (scorePct >= 65) msg += " — جيد جداً! راجع الأخطاء لتثبيت الفروقات.";
+        else msg += " — راجع التعليلات والنص الأصلي ثم أعد المحاولة.";
+        if (stats.unsureCorrect > 0) {
+          msg += ` (منها ${stats.unsureCorrect} إجابات صحيحة كنت شاكاً فيها — يستحسن تثبيتها).`;
+        }
+        el.summaryMessage.textContent = msg;
+
+        const levels = [
+          { key: "basic", label: "الأساسيات" },
+          { key: "intermediate", label: "الفهم والمحترزات" },
+          { key: "advanced", label: "الخلافات الدقيقة" }
+        ];
+        el.levelStats.innerHTML = levels.map(lv => {
+          const qs = QUESTIONS.filter(q => q.level === lv.key);
+          const right = qs.filter(q => isQuestionCorrect(q)).length;
+          return `<div class="stat-box"><span>${lv.label}</span><strong>${right} / ${qs.length}</strong></div>`;
+        }).join("");
+
+        el.summaryMistakesBtn.style.display = stats.mistakes > 0 ? "inline-flex" : "none";
+        el.copyMistakesBtn.style.display = stats.mistakes > 0 ? "inline-flex" : "none";
+      } else {
+        el.summaryCard.classList.remove("visible");
+      }
+    }
+
+    function buildFeedbackHtml(q, isReview) {
+      const answered = isQuestionAnswered(q);
+      if (!isReview && !answered) return "";
+
+      const sourceBlock = `
+        <button type="button" class="btn source-toggle" data-source-qid="${q.id}">
+          ${state.openSources[q.id] ? "إخفاء النص الأصلي" : "عرض النص الأصلي من الكتاب"}
+        </button>
+        <div class="source-quote ${state.openSources[q.id] ? "open" : ""}" id="source-${q.id}">
+          <strong>النص من الكتاب:</strong> ${q.sourceQuote}
+        </div>
+      `;
+
+      if (isReview) {
+        return `
+          <div class="feedback-box feedback-answer">
+            <strong>تفسير الجواب الصحيح:</strong> ${q.explanation}
+          </div>
+          <div class="feedback-box feedback-benefit">
+            <strong>فائدة علمية:</strong> ${q.benefit}
+          </div>
+          ${sourceBlock}
+        `;
+      }
+
+      if (isQuestionCorrect(q)) {
+        return `
+          <div class="feedback-box feedback-correct">
+            <strong>إجابة صحيحة!</strong> ${q.explanation}
+          </div>
+          <div class="feedback-box feedback-benefit">
+            <strong>فائدة إضافية لك:</strong> ${q.benefit}
+          </div>
+          ${sourceBlock}
+        `;
+      }
+
+      if (q.type === "match") {
+        const userPairs = state.answers[q.id].pairs;
+        const wrongItems = q.pairs
+          .map((p, idx) => userPairs[idx] !== p.answer ? `• <strong>${p.prompt}:</strong> الصواب هو «${p.answer}»` : null)
+          .filter(Boolean)
+          .join("<br>");
+        return `
+          <div class="feedback-box feedback-wrong">
+            <strong>مواضع الخطأ في المطابقة:</strong><br>${wrongItems}
+          </div>
+          <div class="feedback-box feedback-answer">
+            <strong>تفسير الجواب الصحيح:</strong> ${q.explanation}
+          </div>
+          ${sourceBlock}
+        `;
+      }
+
+      const origIdx = state.answers[q.id];
+      const wrongReason = (q.wrongReasons && q.wrongReasons[origIdx])
+        ? q.wrongReasons[origIdx]
+        : "هذا الخيار لا يطابق ما قرّره المصنّف في هذا الموضع.";
+
+      return `
+        <div class="feedback-box feedback-wrong">
+          <strong>بيان الخطأ في اختيارك:</strong> ${wrongReason}
+        </div>
+        <div class="feedback-box feedback-answer">
+          <strong>تفسير الجواب الصحيح:</strong> ${q.explanation}
+        </div>
+        ${sourceBlock}
+      `;
+    }
+
+    function renderQuestionCard(q, idx) {
+      const isReview = state.mode === "review";
+      const answered = isQuestionAnswered(q);
+      const showFeedback = isReview || answered;
+      const typeLabel = q.type === "match" ? "مطابقة" : (q.type === "tf" ? "صح / خطأ" : "اختيار متعدد");
+      const levelClass = `tag-${q.level}`;
+      const conf = state.confidence[q.id];
+
+      const confidenceHtml = (!isReview && !answered) ? `
+        <div class="confidence-bar">
+          <span>مستوى ثقتك (اختياري):</span>
+          <button type="button" class="conf-btn ${conf === "sure" ? "active-sure" : ""}" data-conf-qid="${q.id}" data-conf="sure">متأكد</button>
+          <button type="button" class="conf-btn ${conf === "unsure" ? "active-unsure" : ""}" data-conf-qid="${q.id}" data-conf="unsure">شاكك</button>
+        </div>
+      ` : "";
+
+      let bodyHtml = "";
+      if (q.type === "match") {
+        const allAnswers = (state.matchOptionMaps[q.id] && state.matchOptionMaps[q.id].length === q.pairs.length) ? state.matchOptionMaps[q.id] : q.pairs.map(p => p.answer);
+        const savedPairs = answered ? state.answers[q.id].pairs : [];
+        bodyHtml = `
+          <div class="match-grid" data-match-qid="${q.id}">
+            ${q.pairs.map((p, pIdx) => {
+              let rowCls = "match-row";
+              if (showFeedback) {
+                if (isReview || savedPairs[pIdx] === p.answer) rowCls += " correct";
+                else rowCls += " wrong";
+              }
+              const currentVal = isReview ? p.answer : (savedPairs[pIdx] || "");
+              return `
+                <div class="${rowCls}">
+                  <div class="match-prompt">${p.prompt}</div>
+                  <select class="match-select" data-pair-idx="${pIdx}" ${(isReview || answered) ? "disabled" : ""}>
+                    <option value="">-- اختر المناسب --</option>
+                    ${allAnswers.map(ans => `<option value="${ans.replace(/"/g, "&quot;")}" ${currentVal === ans ? "selected" : ""}>${ans}</option>`).join("")}
+                  </select>
+                </div>
+              `;
+            }).join("")}
+          </div>
+          ${(!isReview && !answered) ? `<button type="button" class="btn btn-primary match-submit" data-submit-match="${q.id}">تحقّق من المطابقة</button>` : ""}
+        `;
+      } else {
+        const optOrder = getOptionOrder(q);
+        bodyHtml = `
+          <div class="options">
+            ${optOrder.map((origIdx, displayIdx) => {
+              let cls = "option-btn";
+              if (showFeedback) {
+                if (origIdx === q.correct) cls += " correct";
+                else if (answered && origIdx === state.answers[q.id]) cls += " wrong";
+              }
+              const disabledAttr = (isReview || answered) ? "disabled" : "";
+              const label = q.type === "tf" ? (origIdx === 0 ? "✓" : "✕") : LETTERS[displayIdx];
+              return `
+                <button type="button" class="${cls}" data-qid="${q.id}" data-orig-opt="${origIdx}" ${disabledAttr}>
+                  <span class="option-letter">${label}</span>
+                  <span>${q.options[origIdx]}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      return `
+        <article class="q-card" id="q-${q.id}">
+          <div class="q-header">
+            <div class="q-tags">
+              <span class="tag ${levelClass}">${q.levelLabel}</span>
+              <span class="tag tag-type">${typeLabel}</span>
+              <span class="tag tag-page">${q.page}</span>
+            </div>
+            <span class="q-number">سؤال ${idx + 1}</span>
+          </div>
+          ${confidenceHtml}
+          <div class="q-text">${q.question}</div>
+          ${bodyHtml}
+          <div class="feedback-stack ${showFeedback ? "visible" : ""}">
+            ${buildFeedbackHtml(q, isReview)}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderQuestions() {
+      const list = getFilteredQuestions();
+      if (list.length === 0) {
+        el.questionsContainer.innerHTML = `<div class="empty-state">لا توجد أسئلة مطابقة للتصفية الحالية.</div>`;
+        el.focusNav.classList.remove("visible");
+        updateProgressAndSummary();
+        return;
+      }
+
+      if (state.layout === "focus") {
+        if (state.focusIdx >= list.length) state.focusIdx = list.length - 1;
+        if (state.focusIdx < 0) state.focusIdx = 0;
+        const currentQ = list[state.focusIdx];
+        el.questionsContainer.innerHTML = renderQuestionCard(currentQ, state.focusIdx);
+        el.focusNav.classList.add("visible");
+        el.focusCounter.textContent = `${state.focusIdx + 1} / ${list.length}`;
+        el.prevQBtn.disabled = state.focusIdx === 0;
+        el.nextQBtn.disabled = state.focusIdx === list.length - 1;
+      } else {
+        el.questionsContainer.innerHTML = list.map((q, idx) => renderQuestionCard(q, idx)).join("");
+        el.focusNav.classList.remove("visible");
+      }
+
+      el.layoutToggleBtn.classList.toggle("active", state.layout === "focus");
+      el.layoutToggleBtn.textContent = state.layout === "focus" ? "عرض جميع الأسئلة" : "وضع التركيز (سؤال بسؤال)";
+
+      updateProgressAndSummary();
+    }
+
+    el.questionsContainer.addEventListener("click", (e) => {
+      const confBtn = e.target.closest("button[data-conf-qid]");
+      if (confBtn) {
+        const qid = Number(confBtn.dataset.confQid);
+        const val = confBtn.dataset.conf;
+        state.confidence[qid] = state.confidence[qid] === val ? undefined : val;
+        saveState();
+        renderQuestions();
+        return;
+      }
+
+      const srcBtn = e.target.closest("button[data-source-qid]");
+      if (srcBtn) {
+        const qid = Number(srcBtn.dataset.sourceQid);
+        state.openSources[qid] = !state.openSources[qid];
+        renderQuestions();
+        return;
+      }
+
+      const matchSubmit = e.target.closest("button[data-submit-match]");
+      if (matchSubmit) {
+        const qid = Number(matchSubmit.dataset.submitMatch);
+        const q = QUESTIONS.find(x => x.id === qid);
+        const grid = el.questionsContainer.querySelector(`.match-grid[data-match-qid="${qid}"]`);
+        const selects = Array.from(grid.querySelectorAll("select.match-select"));
+        const chosen = selects.map(s => s.value);
+        if (chosen.some(v => !v)) {
+          showToast("اختر إجابة لكل بند قبل التحقق");
+          return;
+        }
+        const isCorrect = q.pairs.every((p, idx) => chosen[idx] === p.answer);
+        state.answers[qid] = { pairs: chosen, isCorrect };
+        saveState();
+        renderQuestions();
+        return;
+      }
+
+      const optBtn = e.target.closest(".option-btn");
+      if (!optBtn || optBtn.disabled || state.mode === "review") return;
+      const qid = Number(optBtn.dataset.qid);
+      const origOpt = Number(optBtn.dataset.origOpt);
+      if (state.answers[qid] !== undefined) return;
+      state.answers[qid] = origOpt;
+      saveState();
+      renderQuestions();
+    });
+
+    el.themeBtn.addEventListener("click", () => {
+      state.dark = !state.dark;
+      applyTheme();
+      saveState();
+    });
+
+    el.levelTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-level]");
+      if (!btn) return;
+      state.level = btn.dataset.level;
+      state.mistakesOnly = false;
+      state.focusIdx = 0;
+      el.levelTabs.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderQuestions();
+    });
+
+    el.modeQuizBtn.addEventListener("click", () => {
+      state.mode = "quiz";
+      ensureOptionMaps(true);
+      el.modeQuizBtn.classList.add("active");
+      el.modeReviewBtn.classList.remove("active");
+      renderQuestions();
+    });
+
+    el.modeReviewBtn.addEventListener("click", () => {
+      state.mode = "review";
+      state.mistakesOnly = false;
+      el.modeReviewBtn.classList.add("active");
+      el.modeQuizBtn.classList.remove("active");
+      renderQuestions();
+    });
+
+    el.layoutToggleBtn.addEventListener("click", () => {
+      state.layout = state.layout === "list" ? "focus" : "list";
+      state.focusIdx = 0;
+      renderQuestions();
+    });
+
+    el.prevQBtn.addEventListener("click", () => {
+      if (state.focusIdx > 0) {
+        state.focusIdx--;
+        renderQuestions();
+      }
+    });
+
+    el.nextQBtn.addEventListener("click", () => {
+      const list = getFilteredQuestions();
+      if (state.focusIdx < list.length - 1) {
+        state.focusIdx++;
+        renderQuestions();
+      }
+    });
+
+    el.shuffleBtn.addEventListener("click", () => {
+      for (let i = state.order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+      }
+      ensureOptionMaps(true);
+      state.focusIdx = 0;
+      saveState();
+      renderQuestions();
+      showToast("تم خلط الأسئلة والخيارات");
+    });
+
+    function resetQuiz() {
+      state.answers = {};
+      state.confidence = {};
+      state.openSources = {};
+      state.mistakesOnly = false;
+      state.focusIdx = 0;
+      state.mode = "quiz";
+      el.modeQuizBtn.classList.add("active");
+      el.modeReviewBtn.classList.remove("active");
+      saveState();
+      renderQuestions();
+      showToast("تمت إعادة الاختبار");
+    }
+
+    el.resetBtn.addEventListener("click", resetQuiz);
+    el.summaryResetBtn.addEventListener("click", resetQuiz);
+
+    function toggleMistakesOnly() {
+      state.mistakesOnly = !state.mistakesOnly;
+      state.focusIdx = 0;
+      renderQuestions();
+    }
+
+    el.mistakesOnlyBtn.addEventListener("click", toggleMistakesOnly);
+    el.summaryMistakesBtn.addEventListener("click", () => {
+      state.mistakesOnly = true;
+      state.focusIdx = 0;
+      renderQuestions();
+      el.questionsContainer.scrollIntoView({ behavior: "smooth" });
+    });
+
+    el.copyScoreBtn.addEventListener("click", () => {
+      const stats = computeStats();
+      const pct = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0;
+      const levels = [
+        { key: "basic", label: "الأساسيات" },
+        { key: "intermediate", label: "الفهم والمحترزات" },
+        { key: "advanced", label: "الخلافات الدقيقة" }
+      ];
+      const breakdown = levels.map(lv => {
+        const qs = QUESTIONS.filter(q => q.level === lv.key);
+        const right = qs.filter(q => isQuestionCorrect(q)).length;
+        return `- ${lv.label}: ${right}/${qs.length}`;
+      }).join("\n");
+      const text = `نتيجتي في اختبار مراجعة «شرح غاية السول إلى علم الأصول» (ص 73–88):\nالنتيجة الكلية: ${stats.correct} / ${stats.total} (${pct}%)\n${breakdown}`;
+      copyText(text, "تم نسخ بطاقة النتيجة للمشاركة");
+    });
+
+    el.copyMistakesBtn.addEventListener("click", () => {
+      const wrongQs = QUESTIONS.filter(q => isQuestionAnswered(q) && !isQuestionCorrect(q));
+      if (wrongQs.length === 0) return;
+      const text = "ملخص الأخطاء للمراجعة — شرح غاية السول (ص 73–88):\n\n" +
+        wrongQs.map((q, i) => `${i + 1}. (${q.page}) ${q.question}\nالصواب: ${q.explanation}\nفائدة: ${q.benefit}`).join("\n\n");
+      copyText(text, "تم نسخ ملخص الأخطاء للمراجعة");
+    });
+
+    loadState();
+    ensureOptionMaps(false);
+    saveState();
+    applyTheme();
+    renderQuestions();
+  </script>
+</body>
+</html>
